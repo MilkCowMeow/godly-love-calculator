@@ -18,6 +18,8 @@ def fixture():
     cat = {'catalog': schedule['catalog'], 'asof': schedule['sourceAsOf'], 'cards': deepcopy(cards),
            'events': [{'id': identifier, 'card': window['cardId']} for window in schedule['windows'] for identifier in window['eventIds']],
            'notices': [{'id': window['officialId']} for window in schedule['windows']]}
+    if release := schedule.get('upcomingRelease'):
+        cat['notices'].append({'id': release['announcementId']})
     apply_calculator(calc)
     apply_catalog(cat)
     return calc, cat
@@ -32,6 +34,19 @@ class OfficialScheduleTests(unittest.TestCase):
         self.assertEqual(calc['checkedAt'], schedule['checkedAt'])
         self.assertEqual(cat['checkedAt'], schedule['checkedAt'])
         self.assertEqual(audit_schedule(calc, cat), [])
+
+    def test_announced_release_keeps_a_real_notice_and_future_activity(self):
+        calc, cat = fixture()
+        release = cat.get('upcomingRelease')
+        if not release:
+            self.skipTest('本期资料无版本预告')
+        event = next(row for row in cat['events'] if row['id'] == release['chronicleEventId'])
+        self.assertEqual(event['openDate'], release['date'])
+        self.assertEqual(event['status'], 'future')
+        self.assertNotIn(event['id'], cat['currentEventIds'])
+        cat['notices'] = [notice for notice in cat['notices'] if notice['id'] != release['announcementId']]
+        self.assertTrue(any(error['path'] == 'catalog.upcomingRelease.announcementId'
+                            for error in audit_schedule(calc, cat)))
 
     def test_rain_remains_available_in_the_permanent_pool_after_pickup(self):
         calc, cat = fixture()

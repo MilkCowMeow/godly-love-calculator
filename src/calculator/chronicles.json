@@ -2943,8 +2943,9 @@
         "openDate": "2026-11-17",
         "openDescription": "活动开启后",
         "closeAt": "2026-12-01T14:00:00+08:00",
-        "officialId": "social_C01_SSR_007",
-        "noticeURL": "https://x.com/KamiKoi_"
+        "noticeId": 3719,
+        "noticeTitle": "限时纪事活动「旧时美好」正式开始！",
+        "noticeURL": "https://game.ero-labs.global/zh/news.html?id=3719"
       },
       "scene": {
         "Chapter": "BranchC01_SSR_007",

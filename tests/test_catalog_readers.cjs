@@ -5,7 +5,7 @@ const nodes=new Map();
 const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',checked:false,focus(){},addEventListener(){}});return nodes.get(selector);};
 const context=vm.createContext({DATA:data,ASSETS:new Proxy({}, {get:(_,key)=> 'qa-image:'+String(key)}),document:{querySelector:node,querySelectorAll:()=>[]}});
 const source=fs.readFileSync(__dirname+'/catalog_app.js','utf8');
-vm.runInContext(source.replace(/window\.addEventListener\('hashchange',route\);route\(\);\s*$/,'')+'\nthis.ui={renderCard,renderEvent,renderProfiles,renderEvents,currentActivityLinks,dateFor,esc,labelCard,eventName,rewards,commodityName,commodityPrice,commodityRewards};',context);
+vm.runInContext(source.replace(/window\.addEventListener\('hashchange',route\);route\(\);\s*$/,'')+'\nthis.ui={renderCard,renderEvent,renderProfiles,renderEvents,renderCards,renderCardResults,state,group,statusName,upcomingReleaseHTML,eventStatusBadge,currentActivityLinks,dateFor,esc,labelCard,eventName,rewards,commodityName,commodityPrice,commodityRewards};',context);
 const {ui}=context;
 function readable(where){const html=node('#main').innerHTML;assert.ok(html.length>200,where);assert.doesNotMatch(html,/\bundefined\b|\bNaN\b|\bInfinity\b|T_Skill_Description_|状态说明未获取/,where);return html;}
 for(const card of data.cards){
@@ -63,4 +63,64 @@ if(data.checkedAt==='2026-11-11'){
  ui.renderEvent(active.id);const html=readable('20261111-current-pickup');
  assert.match(html,/护你无惧 限时心选/);assert.match(html,/11\.24 05:00/);assert.match(html,/news\.html\?id=3701/);assert.match(html,/50%概率/);
 }
+// 公告驱动的预告使用真实路由和既有数据，旧快照省略可选字段时继续可读。
+function releaseFixture(snapshot){
+ const elements=new Map(),element=key=>{if(!elements.has(key))elements.set(key,{innerHTML:'',textContent:'',value:'',checked:false,focus(){},addEventListener(){}});return elements.get(key);};
+ const sandbox=vm.createContext({DATA:snapshot,ASSETS:new Proxy({}, {get:(_,key)=>'qa-image:'+String(key)}),document:{querySelector:element,querySelectorAll:()=>[]}});
+ vm.runInContext(source.replace(/window\.addEventListener\('hashchange',route\);route\(\);\s*$/,'')+'\nthis.ui={renderCard,renderEvent,renderCards,renderEvents,renderCardResults,state,group,statusName,upcomingReleaseHTML,eventStatusBadge};',sandbox);
+ return {ui:sandbox.ui,html:()=>element('#main').innerHTML,element};
+}
+const announced=structuredClone(data);
+const announcedIds=['C01_SSR_004','C01_SSR_005'],announcedEvent='BranchC04_SSR_007';
+announced.upcomingRelease={date:'2026-12-01',announcementId:'news_3727',cardIds:announcedIds,chronicleEventId:announcedEvent,highlights:['两张SSR加入常规心选与神界寻觅。','限时纪事开放。','要点包含 <标签> & 数字 12/1']};
+announced.notices=announced.notices.filter(n=>n.id!=='news_3727').concat({id:'news_3727',url:'https://game.ero-labs.global/zh/news.html?id=3727',text:'维护后新增常规心选羁绊与限时纪事。',summaryOnly:true});
+for(const id of announcedIds)Object.assign(announced.cards.find(c=>c.id===id),{availability:'future_announced',plannedRelease:'预计12月1日维护后加入常规心选与神界寻觅。'});
+Object.assign(announced.events.find(e=>e.id===announcedEvent),{status:'future',officialId:'news_3727',officialDates:'2026.12.01 维护后开放'});
+const preview=releaseFixture(announced),noticeMarkup=preview.ui.upcomingReleaseHTML();
+assert.match(noticeMarkup,/12\/1更新预告/);
+assert.match(noticeMarkup,/<section class="callout release-preview" aria-labelledby="release-preview-title">/);
+for(const id of announcedIds)assert.ok(noticeMarkup.includes('href="#card/'+id+'"'),id+'SSR预告链接');
+assert.ok(noticeMarkup.includes('href="#event/'+announcedEvent+'"'),'纪事预告链接');
+assert.match(noticeMarkup,/href="https:\/\/game\.ero-labs\.global\/zh\/news\.html\?id=3727" target="_blank" rel="noopener"/);
+assert.match(noticeMarkup,/<li>两张SSR加入常规心选与神界寻觅。<\/li>/);
+assert.match(noticeMarkup,/&lt;标签&gt; &amp; 数字 12\/1/);
+assert.doesNotMatch(noticeMarkup,/<标签>|\bundefined\b|\bNaN\b/);
+preview.ui.renderCards();assert.match(preview.html(),/12\/1更新预告/,'首页可见预告');
+preview.ui.renderEvents();assert.match(preview.html(),/12\/1更新预告/,'活动索引可见预告');
+for(const id of announcedIds){
+ const c=announced.cards.find(c=>c.id===id);
+ assert.equal(preview.ui.group(c),'future');assert.equal(preview.ui.statusName(c),'已公告待开放');
+ preview.ui.renderCard(id);assert.match(preview.html(),/已公告待开放/);assert.match(preview.html(),/class="small-note planned-release">上线安排<br>预计12月1日维护后加入常规心选与神界寻觅。/);
+ preview.ui.state.status='future';preview.ui.state.q=id;preview.ui.renderCardResults();assert.ok(preview.element('#results').innerHTML.includes('href="#card/'+id+'"'),id+'未来筛选保留已公告羁绊');
+}
+const preinstalled={...announced.cards[0],id:'QA_PREINSTALLED',availability:'future_client'};
+assert.equal(preview.ui.group(preinstalled),'future');assert.equal(preview.ui.statusName(preinstalled),'未来预置');
+preview.ui.renderEvent(announcedEvent);assert.match(preview.html(),/badge future">已公告待开放/);assert.match(preview.html(),/<summary>公告要点<\/summary>/);assert.doesNotMatch(preview.html(),/<summary>官方公告全文<\/summary>/);
+announced.notices.find(n=>n.id==='news_3727').summaryOnly=false;
+preview.ui.renderEvent(announcedEvent);assert.match(preview.html(),/<summary>官方公告全文<\/summary>/,'旧公告全文标签保持');
+assert.equal(preview.ui.eventStatusBadge({}), '','旧活动无status时不增添推定状态');
+assert.match(preview.ui.eventStatusBadge({status:'current'}),/badge current">公告已开放/);
+assert.match(preview.ui.eventStatusBadge({status:'past'}),/往期活动/);
+const legacy=structuredClone(data);delete legacy.upcomingRelease;
+for(const c of legacy.cards)delete c.plannedRelease;
+const compatible=releaseFixture(legacy);
+assert.equal(compatible.ui.upcomingReleaseHTML(),'');
+compatible.ui.renderCards();assert.doesNotMatch(compatible.html(),/release-preview/);
+compatible.ui.renderEvents();assert.doesNotMatch(compatible.html(),/release-preview/);
+compatible.ui.renderCard(announcedIds[0]);assert.doesNotMatch(compatible.html(),/class="small-note planned-release"/);
+if(data.checkedAt==='2026-11-28'){
+ assert.ok(data.upcomingRelease,'11月28日数据含已核实更新预告');
+ assert.equal(data.upcomingRelease.date,'2026-12-01');
+ assert.equal(data.upcomingRelease.announcementId,'news_3727');
+ assert.deepEqual(data.upcomingRelease.cardIds,announcedIds);
+ assert.equal(data.upcomingRelease.chronicleEventId,announcedEvent);
+ const releaseHTML=ui.upcomingReleaseHTML();
+ assert.match(releaseHTML,/12\/1更新预告/);assert.match(releaseHTML,/news\.html\?id=3727/);
+ for(const id of announcedIds){const card=data.cards.find(c=>c.id===id);assert.equal(card.availability,'future_announced');assert.ok(card.plannedRelease);ui.renderCard(id);assert.match(readable(id),/已公告待开放/);assert.ok(readable(id).includes(ui.esc(card.plannedRelease).replace(/\n/g,'<br>')));}
+ const event=data.events.find(e=>e.id===announcedEvent);assert.equal(event.status,'future');
+ ui.renderEvent(announcedEvent);const html=readable(announcedEvent);assert.match(html,/已公告待开放/);assert.match(html,/<summary>公告要点<\/summary>/);
+ ui.renderCards();assert.match(readable('20261128-home-release'),/12\/1更新预告/);
+ ui.renderEvents();assert.match(readable('20261128-events-release'),/12\/1更新预告/);
+}
+console.log('通过：更新预告、公告待开放羁绊、未来筛选、活动状态、摘要标签及旧快照兼容。');
 console.log('通过：192张卡牌详情、120项活动详情及角色档案全部真实渲染函数无异常，卡名、技能引用、成长表和正文标记检查通过。');

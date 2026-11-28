@@ -68,6 +68,16 @@ def load_schedule():
             expected.update(window['eventIds'])
     if len(schedule['currentEventIds']) != len(set(schedule['currentEventIds'])) or set(schedule['currentEventIds']) != expected:
         raise ValueError('当前活动集合与核查日期对应的时间窗不同')
+    release = schedule.get('upcomingRelease')
+    if release:
+        release_date = date.fromisoformat(release['date'])
+        chronicle = next((window for window in schedule['windows']
+                          if release['chronicleEventId'] in window['eventIds']), None)
+        if (not chronicle or date.fromisoformat(chronicle['openDate']) != release_date
+                or not set(release['cardIds']) <= set(schedule['cards'])
+                or not re.fullmatch(r'news_\d+', release['announcementId'])
+                or not release['highlights']):
+            raise ValueError('版本预告的卡牌、公告与纪事档期须匹配核查清单')
     return schedule
 
 
@@ -112,11 +122,18 @@ def apply_catalog(data):
             data[key] = schedule[key]
     data.setdefault('eventDates', {}).update({window['cardId']: window['officialDates'] for window in schedule['windows']})
     notices = {str(notice['id']): notice for notice in data.get('notices', [])}
+    if release := schedule.get('upcomingRelease'):
+        if release['announcementId'] not in notices:
+            raise ValueError('图鉴缺少版本预告对应的官方公告')
+        data['upcomingRelease'] = deepcopy(release)
+    else:
+        data.pop('upcomingRelease', None)
     for window in schedule['windows']:
         state = window_status(window, schedule.get('checkedAtTime', schedule['checkedAt']))
         if 'newsId' not in window:
             identifier = window['officialId']
-            content = {'id': identifier, 'name': window['noticeName'], 'text': window['noticeText'], 'url': window['url']}
+            content = {'id': identifier, 'name': window['noticeName'], 'text': window['noticeText'],
+                       'url': window['url'], 'summaryOnly': True}
             if identifier in notices:
                 notices[identifier].update(content)
             else:
@@ -251,6 +268,10 @@ def audit_schedule(calculator, catalog):
     require(catalog.get('currentEventIds') == schedule['currentEventIds'], 'catalog.currentEventIds', '当前活动集合与已核验清单不同')
     events = {event['id']: event for event in catalog['events']}
     notices = {str(notice['id']): notice for notice in catalog.get('notices', [])}
+    release = schedule.get('upcomingRelease')
+    require(catalog.get('upcomingRelease') == release, 'catalog.upcomingRelease', '版本预告与已核验清单不同')
+    if release:
+        require(release['announcementId'] in notices, 'catalog.upcomingRelease.announcementId', '版本预告对应公告缺失')
     for window in schedule['windows']:
         require(catalog.get('eventDates', {}).get(window['cardId']) == window['officialDates'], 'catalog.eventDates.' + window['cardId'], '活动档期与已核验公告不同')
         for identifier in window['eventIds']:

@@ -17,3 +17,4 @@ main:focus{outline:none}.brand-mark{white-space:nowrap;flex-shrink:0}
 #growth th:first-child,#growth td:first-child{width:64px;white-space:nowrap}
 #growth th:last-child,#growth td:last-child{width:128px;white-space:nowrap}
 #growth table{min-width:520px}
+.release-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 32px}.release-preview .eyebrow{font:10px/1.5 var(--ui);margin:0 0 8px;color:var(--accent)}.release-preview h2{font:26px/1.5 var(--title);margin:0 0 10px;color:var(--ink)}.release-links{display:flex;flex-wrap:wrap;gap:6px 20px}.release-copy ul{font-size:15px;line-height:1.85;padding-left:1.2em;margin:0 0 10px}.release-copy .text-link{font-size:12px}@media(max-width:700px){.release-preview{grid-template-columns:1fr;gap:14px}.release-preview h2{font-size:24px}}

@@ -49,7 +49,7 @@ for(const [cid,key,value]of [['C04_SSR_003','MustCritical',1],['C04_SR_005','Pin
 }
 ui.renderCards();
 assert.equal(ui.state.showR,false,'R cards are hidden on a fresh page');
-assert.equal(ui.visibleCatalogCards().length,104);
+assert.equal(ui.visibleCatalogCards().length,160);
 let markup=node('#main').innerHTML;
 const rarity=markup.match(/<select id="rarity">([\s\S]*?)<\/select>/)[1];
 for(const value of ['SSR','SR','R'])assert.ok(rarity.includes('<option value="'+value+'"'),'each rarity must be an actual option');
@@ -58,13 +58,13 @@ for(const name of ['旭 / 琉斗','塞恩 / 夏暮','渡司 / 稻彦','玄泽 / 
 node('#rarity').onchange({target:{value:'R'}});
 assert.equal(ui.state.showR,true,'choosing R automatically enables the visibility switch');
 assert.equal(node('#show-r').checked,true);
-assert.equal(ui.visibleCatalogCards().length,192);
-assert.match(node('#count').textContent,/88/);
+assert.equal(ui.visibleCatalogCards().length,288);
+assert.match(node('#count').textContent,/128/);
 ui.state.pair='琉斗';ui.renderCards();
-assert.match(node('#count').textContent,/11/);
+assert.match(node('#count').textContent,/16/);
 node('#show-r').onchange({target:{checked:false}});
 assert.equal(ui.state.rarity,'','turning off R clears an R-only rarity filter');
-assert.equal(ui.visibleCatalogCards().length,104);
+assert.equal(ui.visibleCatalogCards().length,160);
 node('#reset').onclick();
 assert.equal(ui.state.showR,false);
 assert.equal(ui.state.pair,'');
@@ -75,4 +75,4 @@ for(const card of data.cards.filter(c=>c.rarity==='R')){
  for(const row of card.stats){const expected=T.baseStats(native,Number(row.level),0);for(const key of ['HP','Attack','Defence','Speed'])assert.equal(row[key],expected[key],card.id+' '+row.level+' '+key);}
  assert.equal(card.imprint.length,native.imprint.length);
 }
-console.log('通过：R卡默认隐藏、开关与稀有度联动、SSR/SR/R选项、单人与CP筛选、88张R卡的技能/成长/原生面板。');
+console.log('通过：R卡默认隐藏、开关与稀有度联动、SSR/SR/R选项、单人与CP筛选、128张R卡的技能/成长/原生面板。');

@@ -176,7 +176,7 @@ def enrich(data, text):
             skill['clientDescription'] = correction['clientDescription']
             skill['description'] = correction['description']
             skill['descriptionSource'] = 'verifiedConfiguration'
-        if not skill['description'] and not skill['raw'].get('Description'):
+        if not skill['description'] and not skill['raw'].get('Description') and skill.get('descriptionSource') != 'unlocalized':
             skill['description'] = auxiliary_description(skill, statuses)
             skill['descriptionSource'] = 'configuration'
         ids = references(skill['configs'])

@@ -2,7 +2,14 @@
 (function(root){'use strict';
 const B=root.GLBattle,C=root.GLConfig,F=Math.fround,copy=x=>JSON.parse(JSON.stringify(x)),num=(x,d=0)=>x===''||x===undefined||x===null?d:Number(x),truth=(x,d=false)=>x===''||x===undefined?d:x===true||x==='TRUE'||x==='1',sum=(xs)=>xs.reduce((a,b)=>a+b,0);
 class Incomplete extends Error{constructor(message){super(message);this.name='Incomplete';}}
-function resolveTrial(data,plan){const floor=plan.trialFloor===undefined?50:Number(plan.trialFloor);if(!Number.isInteger(floor)||floor<1||floor>50)throw new Incomplete('试炼层数须为1至50。');const trial=data.trials?.[floor]||(floor===50?data.tower50:null);if(!trial?.enemies?.length)throw new Incomplete('缺少试炼第'+floor+'层的敌方配置。');return trial;}
+function trialFloors(data){return Object.keys(data.trials||{50:data.tower50}).map(Number).filter(floor=>Number.isInteger(floor)&&floor>0).sort((a,b)=>a-b);}
+function resolveTrial(data,plan){
+ const floor=plan.trialFloor===undefined?50:Number(plan.trialFloor),floors=trialFloors(data);
+ if(!floors.includes(floor))throw new Incomplete('试炼层数须为'+(floors.length>1?floors[0]+'至'+floors.at(-1):'第'+(floors[0]??50)+'层')+'。');
+ const trial=data.trials?.[floor]||(floor===50?data.tower50:null);
+ if(!trial?.enemies?.length)throw new Incomplete('缺少试炼第'+floor+'层的敌方配置。');
+ return trial;
+}
 function currentChronicle(data,at=Date.now()){
  const now=new Date(at).getTime();if(!Number.isFinite(now))return null;
  return Object.values(data.chronicles||{}).filter(stage=>now>=new Date(stage.openAt).getTime()&&now<new Date(stage.closeAt).getTime()).sort((a,b)=>new Date(b.openAt)-new Date(a.openAt))[0]||null;
@@ -155,5 +162,5 @@ class Simulation{
 }
 function run(data,plan,seed){try{return new Simulation(data,plan,seed).run();}catch(e){if(e instanceof Incomplete)return {ok:false,error:e.message,total:null,rows:[],events:[],seed};throw e;}}
 function aggregate(samples,rounds){const bad=samples.find(x=>!x.ok);if(bad)return {ok:false,error:bad.error,sample:bad,total:null};const n=samples.length;let rows=Array.from({length:rounds},(_,i)=>({round:i+1,total:0,bossDamage:0,members:Array.from({length:4},()=>({damage:0,bossDamage:0,direct:0,dot:0,heal:0,shield:0,actions:[],actionCount:0})),activeSamples:0}));for(const s of samples)for(const r of s.rows){const a=rows[r.round-1];if(!a)continue;a.activeSamples++;a.total+=r.total/n;a.bossDamage+=r.bossDamage/n;for(let j=0;j<4;j++){const x=r.members[j],m=a.members[j];for(const k of ['damage','bossDamage','direct','dot','heal','shield'])m[k]+=(x[k]||0)/n;m.actionCount+=x.actions.length/n;if(!m.actions.length)m.actions=x.actions;}}let cum=0;for(const r of rows){cum+=r.total;r.cumulative=cum;}const totals=samples.map(x=>x.total).sort((a,b)=>a-b),mean=sum(totals)/n,variance=totals.reduce((a,x)=>a+(x-mean)**2,0)/Math.max(1,n-1);return {ok:true,rows,total:totals.reduce((a,x)=>a+x,0)/n,bossDamage:samples.reduce((a,x)=>a+x.bossDamage,0)/n,min:totals[0],max:totals.at(-1),standardError:Math.sqrt(variance/n),samples:n,victories:samples.filter(s=>s.result==='victory').length,defeats:samples.filter(s=>s.result==='defeat').length,example:samples[0]};}
-const API={Simulation,run,aggregate,baseStats,resolveTrial,currentChronicle,resolveChronicle,resolveEncounter,encounterData,chronicleEffects,Incomplete};root.GLTimeline=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
+const API={Simulation,run,aggregate,baseStats,trialFloors,resolveTrial,currentChronicle,resolveChronicle,resolveEncounter,encounterData,chronicleEffects,Incomplete};root.GLTimeline=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })(typeof globalThis!=='undefined'?globalThis:this);

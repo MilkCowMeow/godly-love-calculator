@@ -74,7 +74,7 @@ class MechanicsDocsTest(unittest.TestCase):
     def test_calculator_and_catalog_are_synchronized(self):
         cards = {card['id']: card for card in self.catalog['cards']}
         assets = extract(self.page, 'ASSETS')
-        self.assertEqual(len(self.data['cards']), 192)
+        self.assertEqual(len(self.data['cards']), 288)
         for card in self.data['cards']:
             other = cards[card['id']]
             self.assertEqual(card['characters'], other['characters'])

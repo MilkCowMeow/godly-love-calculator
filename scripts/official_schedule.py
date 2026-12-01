@@ -99,6 +99,8 @@ def _apply_shared(data, source_field):
     data['checkedAt'] = schedule['checkedAt']
     data['officialSchedule'] = review_metadata(schedule)
     for identifier, fields in schedule['cards'].items():
+        if fields.get('availability') != 'future_announced':
+            cards[identifier].pop('plannedRelease', None)
         cards[identifier].update(deepcopy(fields))
     return schedule
 
@@ -198,6 +200,8 @@ def audit_announced_events(news, cards=None, schedule=None):
             continue
         if identifier is None:
             identifier = parse_qs(url.query).get('id', [notice.get('id')])[0]
+        if notice.get('noticeType') == 3:
+            continue  # 平台综合新闻与专门列出档期的活动公告分开。
         # 活动专门公告的标题把活动类别和卡名一起给出。
         if '通行证' in title:
             kind, prefix = '通行证', 'BattlePass'

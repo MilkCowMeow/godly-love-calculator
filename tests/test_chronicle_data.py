@@ -48,8 +48,10 @@ class ChronicleDataTests(unittest.TestCase):
                 self.assertTrue(set(enemy['skills']) <= set(stage['skills']))
             self.assertEqual([tier['hpRate'] for tier in stage['sceneRules'][0]['tiers']], [.1, .15, .2, .3, .4, .5])
             self.assertEqual([tier['attackRate'] for tier in stage['sceneRules'][0]['tiers']], [.1, .15, .2, .3, .4, .5])
-        self.assertEqual(self.snapshot['catalog'], 'catalog_015480')
-        self.assertEqual(set(self.snapshot['chronicles']), {'C02_SSR_006_14', 'C03_SSR_006_14', 'C01_SSR_007_14'})
+        self.assertEqual(self.snapshot['catalog'], 'catalog_015795')
+        self.assertEqual(set(self.snapshot['chronicles']), {
+            'C02_SSR_006_14', 'C03_SSR_006_14', 'C01_SSR_007_14', 'C04_SSR_007_14',
+        })
         heat = self.snapshot['chronicles']['C03_SSR_006_14']
         self.assertEqual(heat['activityName'], '热汗缠绵')
         self.assertEqual(heat['scene']['Chapter'], 'BranchC03_SSR_006')
@@ -77,6 +79,26 @@ class ChronicleDataTests(unittest.TestCase):
                          ('RandomTwo', '0.72', '1.8', '2'))
         self.assertEqual(nostalgia['sceneRules'][0]['cardId'], 'C01_SSR_007')
 
+    def test_old_scars_boss(self):
+        stage = self.snapshot['chronicles']['C04_SSR_007_14']
+        self.assertEqual(stage['activityName'], '吻落旧痕')
+        self.assertEqual(stage['scene']['Chapter'], 'BranchC04_SSR_007')
+        self.assertTrue(stage['serverBattle'])
+        boss, = stage['enemies']
+        self.assertEqual((boss['id'], boss['name'], boss['level'], boss['isBoss'], boss['thumb']),
+                         ('MB001_3_C04_SSR_007', '空岚冥蛇', 80, True, 'chronicle/MB001_3_icon'))
+        self.assertEqual([boss['stats'][key] for key in ('MaxHP', 'Attack', 'Defence', 'Speed')],
+                         [30906, 4290, 11200, 4320])
+        self.assertEqual(boss['ai'], ['M_S1Att_S2Att_HightestAtkOne'])
+        self.assertEqual(set(stage['skills']), {
+            'EarthMB001S1', 'MB001_3_C04_SSR_007S2', 'MB001_3_C04_SSR_007S3', 'Ac_AttackStack',
+        })
+        ultimate = stage['skills']['MB001_3_C04_SSR_007S2']
+        self.assertEqual([ultimate['raw'][key] for key in ('TargetType', 'AttRate', 'CoolDown')],
+                         ['RandomTwo', '0.7', '3'])
+        self.assertEqual([prop['value']['FID'] for prop in ultimate['configs']], ['Poison', 'AddDefence'])
+        self.assertEqual(stage['sceneRules'][0]['cardId'], 'C04_SSR_007')
+
     def test_official_period(self):
         catalog = extract((ROOT / 'docs/catalog.html').read_text('utf8'), 'DATA')
         notice = next(row for row in catalog['notices'] if row['id'] == 'news_3617')
@@ -97,6 +119,10 @@ class ChronicleDataTests(unittest.TestCase):
         self.assertEqual(nostalgia['closeAt'], '2026-12-01T14:00:00+08:00')
         self.assertEqual(nostalgia['availability']['openDate'], '2026-11-17')
         self.assertEqual(nostalgia['availability']['openDescription'], '活动开启后')
+        scars = self.snapshot['chronicles']['C04_SSR_007_14']
+        self.assertEqual(scars['availability']['noticeId'], 3772)
+        self.assertEqual(scars['availability']['openDate'], '2026-12-01')
+        self.assertEqual(scars['closeAt'], '2026-12-15T14:00:00+08:00')
 
     def test_rebuild_from_client_tables_when_available(self):
         tables, locale = os.getenv('GL_CLIENT_TABLES'), os.getenv('GL_CLIENT_LOCALE')

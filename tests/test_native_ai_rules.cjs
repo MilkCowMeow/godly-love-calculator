@@ -18,7 +18,7 @@ function u(id,camp=0,slot=0){return {uid:id,camp,slot,campPosition:slot,hp:100,h
 function setup(){const s=new S(),a=u('a'),b=u('b',1),c=u('c',1,1);s.units=[a,b,c];return {s,a,b,c};}
 function rule(skill=1,targets=[{Type:'LessHPRate'}]){return {ID:'a',Priority:2,SkillIndex:skill,targets};}
 // 原表必须真正读入；禁止旧实现静默忽略 Condition1/TargetSetting1。
-const data=JSON.parse(fs.readFileSync(__dirname+'/calculator_data.json','utf8')),rr=data.autoAI.map(ai.normalize);assert.equal(rr.length,48);assert(rr.every(r=>r.targets.length>0));assert(rr.some(r=>r.conditions.length));assert.equal(ai.parse('{Type:"FrontRow",Rate:.6,NoSelf:true}').Rate,.6);assert.throws(()=>ai.parse('{__proto__:1}'));
+const data=JSON.parse(fs.readFileSync(__dirname+'/calculator_data.json','utf8')),rr=data.autoAI.map(ai.normalize);assert.equal(rr.length,data.catalog==='catalog_015795'?46:48);assert(rr.every(r=>r.targets.length>0));assert(rr.some(r=>r.conditions.length));assert.equal(ai.parse('{Type:"FrontRow",Rate:.6,NoSelf:true}').Rate,.6);assert.throws(()=>ai.parse('{__proto__:1}'));
 let {s,a,b,c}=setup();s.data.autoAI=[{ID:'a',Priority:'2',SkillIndex:'1',Condition1:'{pass:false}',TargetSetting1:'{Type:"Boss"}'},rule(0)];b.isBoss=true;assert.equal(s.choose(a).skill.id,'basic');
 ({s,a,b,c}=setup());s.data.autoAI=[rule(1,[{Type:'Boss'},{Type:'LessHPRate'}])];b.isBoss=true;c.hp=1;assert.equal(s.choose(a).selected,b);a.cooldowns.ult=2;assert.equal(s.choose(a).skill.id,'basic');
 // 自动 AI 全失败只回普攻，不能错误选择另一个可用技能。
@@ -39,4 +39,4 @@ let {s,a,b,c}=setup();s.data.autoAI=[{ID:'a',Priority:'2',SkillIndex:'1',Conditi
 ({s,a,b,c}=setup());c.camp=0;c.props={Stealth:1,Invincible:1};c.hp=40;s.data.autoAI=[rule(2,[{Type:'LessHPRate',Condition:{Who:'Target',Property:'NowHPRate',Comparer:'Lt',Value:.8}}])];assert.equal(s.choose(a).selected,c);
 // 包装层保留合法 AI 隐匿目标；目标死/躲藏则禁止执行。
 ({s,a,b,c}=setup());b.props.Stealth=1;assert.deepEqual(s.skillTargets(a,s.data.skills.basic,b,{}),[b]);b.props.HideOut=1;assert.deepEqual(s.skillTargets(a,s.data.skills.basic,b,{}),[]);b.props.HideOut=0;b.dead=true;assert.deepEqual(s.skillTargets(a,s.data.skills.basic,b,{}),[]);assert.deepEqual(s.select(a,{TargetCamp:'Enemy',TargetType:'FrontRow'}),[]);assert.deepEqual(s.select(a,{TargetCamp:'Enemy',TargetType:'BackRow'}),[]);c.campPosition=3;assert.deepEqual(s.select(a,{TargetCamp:'Enemy',TargetType:'BackRow'}),[c]);
-console.log('native_ai_rules：原始48条配置、11组AI/方案/回退/可选目标测试通过');
+console.log(`native_ai_rules：原始${rr.length}条配置、11组AI/方案/回退/可选目标测试通过`);

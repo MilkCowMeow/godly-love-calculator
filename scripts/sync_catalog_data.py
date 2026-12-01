@@ -1,16 +1,19 @@
 """把本轮客户端原表、最新官方活动公告同步到图鉴数据，保留既有原画。"""
 from pathlib import Path
+from collections import Counter
 import argparse,base64,csv,hashlib,io,json,re,struct,sys
 from embedded import extract
 from client_text import ClientText
 from catalog_labels import apply_labels
-from official_schedule import apply_catalog
+from official_schedule import apply_catalog, load_schedule
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 for key in ['tables','locale','calculator-data','news','output']:p.add_argument('--'+key,required=True,type=Path)
 p.add_argument('--banner',type=Path,help='有新公告原图时传入；省略则保留当前已嵌入横幅')
 p.add_argument('--promotion-banner',type=Path,help='本轮舞台新星官方限时心选横幅')
 p.add_argument('--event-banner',action='append',default=[],help='公告编号=已下载的官方横幅路径，可重复')
+p.add_argument('--news-summaries',type=Path,help='已核实的官方公告编号与简中摘要映射')
+p.add_argument('--card-art',action='append',default=[],help='卡牌编号=完整卡面路径，可重复')
 p.add_argument('--catalog',required=True);p.add_argument('--as-of',required=True);args=p.parse_args()
 sys.path.insert(0,r'D:\GodlyLove\_工作目录\角色活动图鉴\libs')
 from opencc import OpenCC
@@ -42,6 +45,19 @@ element_names={'None':'无属性','Fire':'红璇','Ice':'蓝澈','Earth':'绿琉
 job_names={'Defender':'守护','Warrior':'戒律','Medic':'祈祷','Vanguard':'审判'}
 def shown_configs(configs):return [{'field':x['field'],'value':x['value'] if x['key']=='Fun' else {x['key']:x['value']}} for x in configs]
 def stage_rows(stages):return [{**x,'text':x['description'],'patches':[z['value'] if z['key']=='Fun' else {z['key']:z['value']} for z in x['configs']],'displayPatches':[z['value'] if z['key']=='Fun' else {z['key']:z['value']} for z in x.get('displayConfigs',x['configs'])]} for x in stages]
+existing_ids={card['id'] for card in data['cards']}
+extra_art={entry['id']:entry for entry in data['extraArt']}
+art_uses=Counter(entry['art'] for entry in [*data['cards'],*data['extraArt']] if entry.get('art'))
+for src in cards.values():
+ if src['id'] in existing_ids:continue
+ art_entry=extra_art.get(src['id'],{})
+ art=art_entry.get('art','')
+ matched_art=bool(art and art_uses[art]==1)
+ data['cards'].append({**{key:src[key] for key in ('id','pair','characters','status','availability','availability_evidence','limited_kind')},
+                       'stats':[{'level':str(r['level'])} for r in src['levelStats'] if r['level'] in (1,20,40,60,80)],
+                       'art':art if matched_art else '', 'thumb':art_entry.get('thumb','') if matched_art else '',
+                       'artNote':'','related_activities':[]})
+data['extraArt']=[entry for entry in data['extraArt'] if entry['id'] not in cards]
 for c in data['cards']:
  src=cards[c['id']];raw=src['raw'];wanted={int(x['level']) for x in c['stats']};statuses=set();skilldata=[]
  for sid in src['skills']:
@@ -70,11 +86,20 @@ for event in data['events']:
  for raw in commodity_rows:
   if belongs(raw,event['id']) and raw['OutList']!='TRUE':
    event['commodities'].append({**raw,'displayName':tr(raw['Name']) or data['items'].get(raw.get('ItemID',''),'') or raw['ID']})
-news=json.loads(args.news.read_text('utf8'))['data']['news'];notice=next(n for n in news if n['newsId']==3617)
+news=json.loads(args.news.read_text('utf8'))['data']['news']
 notice_id='news_3617'
-news_records=[{'id':'news_'+str(n['newsId']),'name':sc(n['name']).strip(),'text':sc(n['intro']).replace('·','').replace('・',''),'url':'https://game.ero-labs.global/zh/news.html?id='+str(n['newsId'])} for n in news]
+news_records=[{'id':'news_'+str(n['newsId']),'name':sc(n['name']).strip(),'text':sc(n['intro']).replace('·','').replace('・',''),'url':'https://game.ero-labs.global/zh/news.html?id='+str(n['newsId']),'noticeType':n.get('noticeType')} for n in news]
+summaries=json.loads(args.news_summaries.read_text('utf8')) if args.news_summaries else {}
+previous_notices={n['id']:n for n in data['notices']}
+for notice in news_records:
+ identifier=notice['id']
+ if identifier[5:] in summaries:
+  notice.update(text=summaries[identifier[5:]],summaryOnly=True)
+ elif previous_notices.get(identifier,{}).get('summaryOnly'):
+  notice.update(text=previous_notices[identifier]['text'],summaryOnly=True)
 fresh_ids={n['id'] for n in news_records}
-data['notices']=[x for x in data['notices'] if x['id'] not in fresh_ids]+news_records
+social_ids={w['officialId'] for w in load_schedule()['windows'] if 'newsId' not in w}
+data['notices']=[x for x in data['notices'] if x['id'] not in fresh_ids and (not str(x['id']).startswith('social_') or x['id'] in social_ids)]+news_records
 if args.banner:
  im=Image.open(args.banner).convert('RGB');buf=io.BytesIO();im.save(buf,'WEBP',quality=96,method=4);blob=buf.getvalue();key=hashlib.sha256(blob).hexdigest()[:16];assets[key]='data:image/webp;base64,'+base64.b64encode(blob).decode()
 else:
@@ -107,6 +132,20 @@ for assignment in args.event_banner:
  matches=[e for e in data['events'] if e.get('officialId')==notice_id]
  if not matches:raise ValueError('官方横幅未关联到活动：'+notice_id)
  for e in matches:e.update(art=banner_key,thumb=banner_key)
+for assignment in args.card_art:
+ identifier,path=assignment.split('=',1)
+ card=next(c for c in data['cards'] if c['id']==identifier)
+ with Image.open(path) as source:
+  image=source.convert('RGBA')
+ for field in ('art','thumb'):
+  if field=='thumb':image.thumbnail((512,512),Image.Resampling.LANCZOS)
+  with io.BytesIO() as buffer:
+   image.save(buffer,'WEBP',quality=96,method=4)
+   blob=buffer.getvalue()
+  art_key=hashlib.sha256(blob).hexdigest()[:16]
+  assets[art_key]='data:image/webp;base64,'+base64.b64encode(blob).decode()
+  card[field]=art_key
+ card['artNote']=''
 apply_labels(data)
 args.output.write_text(json.dumps({'data':data,'assets':assets},ensure_ascii=False,separators=(',',':')),'utf8')
 print('catalog synchronized',len(data['cards']),'cards',len(data['events']),'events')

@@ -56,7 +56,7 @@ class StatusPresentationAudit(unittest.TestCase):
                     {'key': config['key'], 'value': config['value']} for config in status['configs']])
                 self.assertIn(percentage, glossary[identifier]['description'])
 
-    def test_all_960_imprint_stages_have_matching_attribute_amounts(self):
+    def test_all_imprint_stages_have_matching_attribute_amounts(self):
         total = 0
         for card in self.calculator['cards']:
             totals = [0., 0., 0.]
@@ -74,7 +74,7 @@ class StatusPresentationAudit(unittest.TestCase):
                           zip(totals, ('HPRate', 'AttackRate', 'DefenceRate'))]
             for amount in totals:
                 self.assertAlmostEqual(amount, 1., msg=card['id'])
-        self.assertEqual(total, 960)
+        self.assertEqual(total, 1440)
 
     def test_all_official_status_descriptions_are_in_shared_dictionary(self):
         glossary = {item['id']: item for item in self.calculator['glossary']}
@@ -84,7 +84,7 @@ class StatusPresentationAudit(unittest.TestCase):
                 with_text += 1
                 self.assertEqual(glossary[identifier]['name'], status['name'])
                 self.assertEqual(glossary[identifier]['description'], status['description'])
-        self.assertEqual(with_text, 58)
+        self.assertEqual(with_text, 59)
 
     def test_compound_statuses_and_periodic_life_changes_match_numeric_descriptions(self):
         cases = {
@@ -125,6 +125,10 @@ class StatusPresentationAudit(unittest.TestCase):
         self.assertIn('theValue', json.dumps(skill['configs']))
         self.assertNotIn('theValue', json.dumps([config['value'] for config in skill['displayConfigs']]))
         for identifier in ('C02_SSR_011S3', 'C03_SSR_011S3'):
+            if self.calculator['catalog'] == 'catalog_015795':
+                self.assertTrue(any(config['key'] == 'Fun' and config['value'].get('Property') == 'ResistanceRate'
+                                    for config in self.calculator['skills'][identifier]['displayConfigs']))
+                continue
             self.assertTrue(any(config['key'] == 'ResistRate' for config in self.calculator['skills'][identifier]['configs']))
             self.assertFalse(any(config['key'] == 'ResistRate' for config in self.calculator['skills'][identifier]['displayConfigs']))
 

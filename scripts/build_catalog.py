@@ -26,9 +26,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--r-art-dir', type=Path, help='Optional local folder with the original R-card PNG sprites')
 parser.add_argument('--font-dir', type=Path, help='Optional font folder when new text needs an expanded embedded subset')
 parser.add_argument('--dataset-json', type=Path, help='本轮已同步的图鉴数据与原画字典')
+parser.add_argument('--calculator-data', type=Path, help='本轮构建使用的计算器数据')
 args = parser.parse_args()
 if args.dataset_json:
     current=json.loads(args.dataset_json.read_text('utf8'));data,assets=current['data'],current['assets']
+if args.calculator_data:
+    client=json.loads(args.calculator_data.read_text('utf8'))
 item_rows = json.loads((SRC / 'r_card_items.json').read_text('utf8'))
 previous = {card['id']: card for card in data['cards']}
 elements = {'None':'无属性','Fire':'红璇','Ice':'蓝澈','Earth':'绿琉','Ground':'黄曜','Light':'光','Dark':'暗'}
@@ -144,7 +147,7 @@ def make_r_card(card):
                for row in card['ascend']]
     return {'id': card['id'], 'name': card['name'], 'rarity': 'R',
             'element': elements[card['element']], 'job': jobs[card['job']],
-            'availability': 'current_base' if base else 'client_config',
+            'availability': 'current_base' if base else 'future_candidate' if card.get('sourcePrototype') else 'client_config',
             'availability_evidence': '角色与道具均无版本门槛，道具配置含 NormalR 常驻标签。'
                 if base else '客户端已配置此卡，但未取得对应的开放公告或常驻池标签。',
             'item_tags': tags, 'version_gate': item['VersionControl'] or card['raw']['VersionControl'],

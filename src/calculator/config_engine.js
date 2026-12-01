@@ -93,6 +93,8 @@ function checkFun(c,ctx,r){
  }
  case'MainActionType':return own(ctx,'mainActionType')?ctx.mainActionType===id:problem(ctx,'缺少主行动类型');
  case'Position':return own(r,'campPosition')?String(r.campPosition)===String(id):own(r,'position')?String(r.position)===String(id):problem(ctx,'缺少原生阵营位置campPosition（从0起）');
+ // 015734 SkillCondition.CheckSelfCondition compares the selected role's static element name to CheckID.
+ case'RoleElement':return typeof id==='string'&&(r?.card?.element??r?.element)===id;
  case'AnyAllyHaveBuff':case'AnyEnemyHaveBuff':{
   const list=ctx[c.CheckFun==='AnyAllyHaveBuff'?'allies':'enemies'];return list?list.some(x=>statuses(x).some(z=>z.id===id)):problem(ctx,'缺少全队状态');
  }
@@ -220,7 +222,7 @@ function resolveSkill(card,skillId,options={}){
  for(const patch of patches){
   if(!patch.ID){funcs.push(patch);continue;}
   const index=funcs.findIndex(f=>f.ID===patch.ID);
-  if(index<0){unsupported.push('强化补丁 '+patch.ID+' 的原生默认ID尚未匹配，未擅自叠加');continue;}
+  if(index<0){unsupported.push(card.id+' 的强化效果 '+patch.ID+' 缺少对应的基础配置');continue;}
   const old=funcs[index];if(Number(patch.LV||patch.Lv||0)>=Number(old.LV||old.Lv||0))funcs[index]=patch;
  }
  for(const sid of card.skills||[]){const id=typeof sid==='string'?sid:sid.id;const ps=normSkill(DATA&&DATA.skills[id]||typeof sid==='object'&&sid);
@@ -264,7 +266,7 @@ function nativeStatusProperties(instance){
  let scale=1;
  if(truth('IsMergeProperty')){if(truth('IsStackMultiplyProp',true))scale=num(instance.stack===undefined?1:instance.stack);if(truth('IsValueMultiplyProp'))scale*=num(instance.value===undefined?raw.Value||0:instance.value);}
  const properties={},functions=[],lists={};const unsupported=[];
- for(const c of def.configs||[]){if(c.key==='Fun'){const loaded=loadNativeFunction(c.value);if(loaded.errors.length||loaded.value===null)continue;functions.push({...loaded.value,_origin:instance.id,_status:instance});continue;}const n=num(c.value);if(n===null){lists[c.key]=String(c.value).split('~').filter(Boolean);if(c.key!=='AntiList')unsupported.push('状态字符串属性尚未解释：'+c.key);continue;}properties[c.key]=(properties[c.key]||0)+Math.fround(n*scale);}
+ for(const c of def.configs||[]){if(c.key==='Fun'){const loaded=loadNativeFunction(c.value);if(loaded.errors.length||loaded.value===null)continue;functions.push({...loaded.value,_origin:instance.id,_status:instance});continue;}const n=num(c.value);if(n===null){lists[c.key]=String(c.value).split('~').filter(Boolean);if(!['AntiList','TauntAI'].includes(c.key))unsupported.push('状态字符串属性尚未解释：'+c.key);continue;}properties[c.key]=(properties[c.key]||0)+Math.fround(n*scale);}
  const flags={shield:!!properties.Shield,noDamage:!!properties.NoDamage,immune:!!properties.Immune,invincible:!!properties.Invincible,immortal:!!properties.Immortal,sealHeal:!!properties.SealHeal,sealBuff:!!properties.SealBuff};
  return {id:instance.id,properties,functions,lists,immuneList:lists.AntiList||[],flags,scale,isBuff:stType({...instance,def})==='Buff',isDebuff:stType({...instance,def})==='DeBuff',unsupported};
 }

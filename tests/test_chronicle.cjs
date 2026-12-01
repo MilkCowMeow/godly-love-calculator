@@ -10,6 +10,7 @@ assert.equal(T.currentChronicle(data,'2026-10-21T00:00:00+08:00').id,stageID);
 assert.equal(T.currentChronicle(data,'2026-10-19T23:59:59+08:00'),null);
 const heatID='C03_SSR_006_14',heat=data.chronicles[heatID];
 const nostalgiaID='C01_SSR_007_14',nostalgia=data.chronicles[nostalgiaID];
+const scarsID='C04_SSR_007_14',scars=data.chronicles[scarsID];
 if(heat){
  // openAt carries the existing day-precision representation. These probes
  // check candidate ordering, while actual opening text stays "活动开启后".
@@ -39,8 +40,12 @@ assert.equal(nostalgia.activityName,'旧时美好');assert.equal(nostalgia.scene
 const checkAt='2026-11-17T16:00:00+08:00';
 assert.equal(nostalgia.openPrecision,'day');
 assert.equal(T.currentChronicle(data,checkAt).id,nostalgiaID);
-assert.equal(T.currentChronicle(data,'2026-12-01T13:59:59+08:00').id,nostalgiaID);
-assert.equal(T.currentChronicle(data,'2026-12-01T14:00:00+08:00'),null,'the official ending instant remains exclusive');
+const nostalgiaOnly={chronicles:{[nostalgiaID]:nostalgia}};
+assert.equal(T.currentChronicle(nostalgiaOnly,'2026-12-01T13:59:59+08:00').id,nostalgiaID);
+assert.equal(T.currentChronicle(nostalgiaOnly,'2026-12-01T14:00:00+08:00'),null,'the official ending instant remains exclusive');
+assert.equal(T.currentChronicle(data,'2026-12-02T12:00:00+08:00').id,scarsID);
+assert.equal(T.currentChronicle(data,'2026-12-15T13:59:59+08:00').id,scarsID);
+assert.equal(T.currentChronicle(data,'2026-12-15T14:00:00+08:00'),null);
 
 const rates=[.1,.15,.2,.3,.4,.5];
 for(let stars=0;stars<=5;stars++){
@@ -143,6 +148,50 @@ for(const imprint of [0,3,5])for(const seed of [1,17,20261117]){
  assert.deepEqual(T.run(data,p,seed),result);
 }
 
+const scarsPlan={...structuredClone(plan),chronicleStage:scarsID};
+scarsPlan.members[0]=member('C04_SSR_007');
+assert.equal(T.resolveChronicle(data,scarsPlan),scars);
+for(let stars=0;stars<=5;stars++){
+ const p=structuredClone(scarsPlan);p.members[0].level=1;p.members[0].imprint=stars;
+ const sim=new T.Simulation(data,p,53),players=sim.units.filter(u=>u.camp===0),boss=sim.units.find(u=>u.isBoss);
+ assert.deepEqual(players.map(u=>u.level),[80,60,60,60]);
+ assert.equal(players[0].imprint,stars);
+ assert.equal(boss.card.id,'MB001_3_C04_SSR_007');
+ assert.deepEqual(['MaxHP','Attack','Defence','Speed'].map(k=>boss.base[k]),[30906,4290,11200,4320]);
+ for(const player of players){
+  const buff=player.statuses.find(s=>/^ActivityBuff/.test(s.id));assert.ok(buff);
+  const props=GLConfig.nativeStatusProperties({...buff,def:sim.data.statuses[buff.id]}).properties;
+  assert.equal(props.AttackFinalRate,Math.fround(rates[stars]));
+  assert.equal(props.HPFinalRate,Math.fround(rates[stars]));
+ }
+}
+for(const imprint of [0,3,5])for(const seed of [1,17,20261202]){
+ const p=structuredClone(scarsPlan);p.members[0].imprint=imprint;
+ const result=T.run(data,p,seed);combats++;assert.equal(result.ok,true,result.error);
+ assert.ok(Number.isFinite(result.total));
+ assert.deepEqual(result.enemies.map(e=>e.id),['MB001_3_C04_SSR_007']);
+ assert.ok(result.events.some(e=>e.status==='Ac_AttackStack'));
+ assert.deepEqual(T.run(data,p,seed),result);
+}
+
+// Boss turn recovery depends on the opposing team's combined debuff count.
+const scarsSim=new T.Simulation(data,scarsPlan,17);
+const [firstAlly,secondAlly]=scarsSim.units;
+const scarBoss=scarsSim.units.find(u=>u.isBoss);
+assert.ok(!scarBoss.immuneList.includes('AntiStun'));
+const progress=scarBoss.progress;
+scarsSim.addStatus(scarBoss,firstAlly,'Poison',2,0,null);
+scarsSim.trigger(scarBoss,'AfterRound');
+assert.equal(scarBoss.progress,progress);
+scarsSim.addStatus(scarBoss,secondAlly,'Poison',2,0,null);
+scarsSim.trigger(scarBoss,'AfterRound');
+assert.ok(Math.abs(scarBoss.progress-progress-.35)<1e-7);
+scarsSim.addStatus(scarBoss,scarBoss,'AddDefence',2,0,null);
+scarsSim.addStatus(firstAlly,scarBoss,'Stun',2,0,null);
+scarsSim.skillAction({actor:firstAlly,skill:scarsSim.data.skills[firstAlly.normal],selected:scarBoss,main:true,kind:'main'});
+assert.ok([firstAlly,secondAlly].every(unit=>unit.statuses.every(s=>s.id!=='Poison')));
+assert.ok(scarBoss.statuses.every(s=>s.id!=='AddDefence'));
+
 // Import/export and old presets use the actual page functions.
 const stageButton={};
 class ChronicleDate extends Date{static now(){return new Date(checkAt).getTime();}}
@@ -175,5 +224,9 @@ const current=context.selectTarget('chronicle',checkAt);
 assert.equal(current.changed,true);assert.equal(current.plan.chronicleStage,nostalgiaID);
 assert.equal(context.targetLabel(current.plan),'旧时美好 末关');
 assert.equal(context.selectTarget('chronicle',checkAt).changed,false);
+const currentScars=context.selectTarget('chronicle','2026-12-02T12:00:00+08:00');
+assert.equal(currentScars.plan.chronicleStage,scarsID);
+assert.equal(context.targetLabel(currentScars.plan),'吻落旧痕 末关');
+assert.equal(context.importPlan(currentScars.plan).chronicleStage,scarsID);
 assert.throws(()=>context.importPlan({...plan,target:'unknown'}),/对手类型/);
 console.log(`通过：纪事档期、原始Boss、0～5星场内增益与80级提升、手填覆盖、HP初始化、${combats}组战斗、场景隔离及方案往返。`);

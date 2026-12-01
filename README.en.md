@@ -17,7 +17,9 @@
 
 Four additional battles in the original client cover Trial floors 37, 45 and 50. Conditional replays match 151 damage samples, 51 positive healing requests and 33 shield applications. Boss defeat now retires surviving non-Boss allies at the native phase, with early termination when the opening phase ends a wave. See the [validation record](evidence/native_batch_20261023.md).
 
-Reviewed on 2026-11-28. The catalog now shows the December 1 update announcement, the upcoming 《吻落旧痕》 event, how to obtain the two upcoming SSR cards, and the current 《意外之吻》 pickup. See the [announcement review](evidence/news_update_20261128.md).
+Updated on 2026-12-02 to `catalog_015795`. The catalog includes the new chronicle and season pass, their official schedules and artwork, and two new permanent SSR cards. The calculator adds Trial floors 51–55 and the current chronicle's final battle. See the [release record](evidence/client_update_015795.md).
+
+Reviewed on 2026-11-28. The catalog added the December 1 announcement, acquisition channels for the two upcoming SSR cards, and the 《意外之吻》 pickup. See the [announcement review](evidence/news_update_20261128.md).
 
 Updated on 2026-11-17 to `catalog_015480`. The catalog includes the 《旧时美好》 chronicle schedule, card art and three event banners. The calculator includes the final battle with its original boss configuration. See the [release record](evidence/client_update_015480.md).
 
@@ -47,7 +49,7 @@ Data synchronized on 23 October 2026 with `catalog_014866`. The update includes 
 | ↔️ Swap positions | Drag a card or its position handle to swap two slots, carrying levels, stars, stat overrides and per-round policies; touch and keyboard supported |
 | 📊 Round table | Per-member damage, row subtotals, cumulative damage, and team totals |
 | 🎬 Event log | Inspect skills, assists, counters, statuses, and damage in execution order |
-| 🎯 Target presets | Original Trial Floors 1–50, the final battle of the currently scheduled chronicle, and an unlimited-HP training dummy |
+| 🎯 Target presets | Original Trial Floors 1–55, the final battle of the currently scheduled chronicle, and an unlimited-HP training dummy |
 | 🕹️ Action policies | Game AI, basic only, ultimate priority, or wait; optional per-row overrides |
 | 🎲 Random simulations | Reproducible single battles or means over 32/128/256 independent battles |
 | 💾 Team management | Local browser saves, JSON import/export, and CSV damage-table export |
@@ -66,7 +68,7 @@ Damage totals use post-shield calculated damage and retain overkill. Actual HP l
 
 ### 🎯 Targets
 
-- **Trial Floors 1–50:** use the small arrow beside the Trial button to select a floor. Each floor loads its original enemy levels, boss, companions, skills, and AI. Floor 50 is the default, retaining 《烟光迷离》 and 《最佳调味》. Companions can be disabled for a boss-only comparison. Saved teams and exported plans retain the selected floor.
+- **Trial Floors 1–55:** use the small arrow beside the Trial button to select a floor. Each floor loads its original enemy levels, boss, companions, skills, and AI. Floor 50 is the default, retaining 《烟光迷离》 and 《最佳调味》. Companions can be disabled for a boss-only comparison. Saved teams and exported plans retain the selected floor.
 - **Current chronicle finale:** the middle option follows the official schedule and uses the Boss and minion of 《热汗缠绵》 S14 with their original skills, immunities, AI and scene effects. Bringing C03_SSR_006 promotes that card to level 80 while retaining its star rank. Ranks 0–5 grant the party 10%, 15%, 20%, 30%, 40% or 50% final attack/HP bonuses. Explicit older scene IDs remain replayable; clicking the chronicle option switches back to the current event. See the [current update](evidence/client_update_015084.md) and [historical entry evidence](evidence/chronicle_scene_entry_20261021.md).
 - **Training dummy:** unlimited HP, no active attacks or newly applied effects, but it can receive statuses. Its reference maximum HP supports percentage-based skills while its HP ratio remains 100%. Speed controls its status-tick timing.
 

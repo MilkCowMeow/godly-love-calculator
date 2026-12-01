@@ -1,30 +1,28 @@
 {
   "schema": 1,
-  "catalog": "catalog_015480",
-  "sourceAsOf": "2026-11-17",
-  "checkedAt": "2026-11-28",
-  "catalogSHA256": "68e5bf232d54a7792d4d4143511f8b3659f33db014a1244d30a9ec2a533ecf4f",
+  "catalog": "catalog_015795",
+  "sourceAsOf": "2026-12-01",
+  "checkedAt": "2026-12-02",
+  "catalogSHA256": "75e19376a7785af864f091060fef37da67d4907d2fa8d0853f8642c3db02a4ed",
   "currentEventIds": [
-    "BranchC01_SSR_007",
-    "ActivitySummonC01_SSR_007",
-    "ActivitySignInC01_SSR_007",
-    "BattlePassC04_SR_004",
+    "BranchC04_SSR_007",
+    "ActivitySummonC04_SSR_007",
+    "ActivitySignInC04_SSR_007",
+    "BattlePassC03_SR_004",
     "ActivitySummonC04_SSR_001"
   ],
   "cards": {
     "C01_SSR_004": {
-      "availability": "future_announced",
-      "status": "已公告，12月1日维护后加入常驻",
+      "availability": "current_base",
+      "status": "常驻羁绊，12月1日加入卡池",
       "limited_kind": "常驻SSR羁绊",
-      "plannedRelease": "预计12月1日维护后加入常规心选与神界寻觅。",
-      "availability_evidence": "开发者日志 Vol.03 确认随主线第9章推出，官方社交预告列明获取渠道。"
+      "availability_evidence": "随主线第9章正式推出，12月1日维护后加入常规心选与神界寻觅。"
     },
     "C01_SSR_005": {
-      "availability": "future_announced",
-      "status": "已公告，12月1日维护后加入常驻",
+      "availability": "current_base",
+      "status": "常驻羁绊，12月1日加入卡池",
       "limited_kind": "常驻SSR羁绊",
-      "plannedRelease": "预计12月1日维护后加入常规心选与神界寻觅。",
-      "availability_evidence": "开发者日志 Vol.03 确认随主线第9章推出，官方社交预告列明获取渠道。"
+      "availability_evidence": "随主线第9章正式推出，12月1日维护后加入常规心选与神界寻觅。"
     },
     "C01_SSR_001": {
       "availability": "current_base",
@@ -45,10 +43,16 @@
       "availability_evidence": "常驻池含意外之吻，官方11月24日公告开放限时心选，至12月8日05:00（UTC+8）。"
     },
     "C04_SSR_007": {
-      "availability": "future_announced",
-      "status": "已公告，12月1日开放",
+      "availability": "current_announced",
+      "status": "当前限定纪事",
       "limited_kind": "纪事限定SSR羁绊",
-      "availability_evidence": "官方预告吻落旧痕纪事、限定心选和七日签到于12月1日活动开启后开放，至12月15日14:00（UTC+8）。"
+      "availability_evidence": "官方纪事、限定心选和七日签到于12月1日活动开启后开放，至12月15日14:00（UTC+8）。"
+    },
+    "C03_SR_004": {
+      "availability": "current_announced",
+      "status": "当前通行证",
+      "limited_kind": "当期通行证羁绊",
+      "availability_evidence": "官方12月1日公告确认解锁溯梦拾遗特别通行证可获得这张限定SR，档期至12月29日14:00（UTC+8）。"
     },
     "C03_SSR_001": {
       "availability": "current_base",
@@ -81,16 +85,16 @@
       "availability_evidence": "热汗缠绵纪事、限定心选和签到已于11月17日14:00（UTC+8）结束。"
     },
     "C01_SSR_007": {
-      "availability": "current_announced",
-      "status": "当前限定纪事",
-      "limited_kind": "纪事限定",
-      "availability_evidence": "官方公告于11月17日维护后开放旧时美好纪事、限定心选和签到，至12月1日14:00（UTC+8）。"
+      "availability": "past_announced",
+      "status": "往期限定纪事",
+      "limited_kind": "往期纪事限定",
+      "availability_evidence": "旧时美好纪事、限定心选和签到已于12月1日14:00（UTC+8）结束。"
     },
     "C04_SR_004": {
-      "availability": "current_announced",
-      "status": "当前通行证",
-      "limited_kind": "当期通行证羁绊",
-      "availability_evidence": "官方11月3日公告开放春雨寄情通行证，档期至12月1日14:00（UTC+8）。"
+      "availability": "past_announced",
+      "status": "往期通行证",
+      "limited_kind": "往期通行证羁绊",
+      "availability_evidence": "春雨寄情通行证已于12月1日14:00（UTC+8）结束。"
     },
     "C04_SSR_005": {
       "availability": "current_base",
@@ -251,26 +255,30 @@
       "openDate": "2026-11-17",
       "openDescription": "活动开启后",
       "closeAt": "2026-12-01T14:00:00+08:00",
-      "officialDates": "2026.11.17 活动开启后 — 12.01 14:00"
+      "officialDates": "2026.11.17 活动开启后 — 12.01 14:00（已结束）"
     },
     {
       "cardId": "C04_SSR_007",
       "eventIds": ["BranchC04_SSR_007", "ActivitySummonC04_SSR_007", "ActivitySignInC04_SSR_007"],
-      "officialId": "social_C04_SSR_007",
-      "url": "https://x.com/KamiKoi_",
-      "noticeName": "限时纪事活动「吻落旧痕」预告",
-      "noticeText": "玄泽与柳生的纪事活动计划于12月1日开启，至12月15日14:00（UTC+8）。限定心选与七日签到同期开放。心选达到指定次数可获本期限时心选券与1张吻落旧痕。",
+      "newsId": 3772,
+      "officialId": "news_3772",
+      "url": "https://game.ero-labs.global/zh/news.html?id=3772",
       "eventDetails": {
         "BranchC04_SSR_007": {
           "title": "吻落旧痕 限时纪事",
           "summary": [
-            "完成纪事关卡可用活动代币兑换本期心选券、专属称号和养成道具。携带本期羁绊出战可获得队伍增益与额外纪事代币。",
-            "本期限定羁绊将在原有六段剧情外新增专属小剧场。"
+            "通关可获佳酿红酒，用于兑换本期心选券、专属称号、粉丝团状态和养成道具。完成全部纪事任务可获400钻石。",
+            "S2是羁绊体验关。携带吻落旧痕时，卡牌按80级参战，并按星级提高全队攻击、生命和代币收益。",
+            "本期羁绊在六段剧情之外开放专属小剧场。升到5星可获得专属头像框。"
           ]
         },
         "ActivitySummonC04_SSR_007": {
           "title": "吻落旧痕 限定心选",
-          "summary": ["限定SSR羁绊吻落旧痕概率提升。累计心选可领取本期券和1张本期SSR，具体抽数待正式说明。"]
+          "summary": [
+            "抽到SSR时有50%概率获得吻落旧痕。SSR基础概率1%，含保底为2.1%。连续60抽未获得SSR时，从第61抽起逐次提高概率，第70抽保底获得SSR。",
+            "累计40、80、120、140、160、180抽各获2张本期券。100、150、200、220、240、260、280抽各获3张。",
+            "累计250、300、320、340、360、380抽各获4张本期券。350抽获5张。达到400抽可领取1张SSR吻落旧痕。"
+          ]
         },
         "ActivitySignInC04_SSR_007": {
           "title": "吻落旧痕 七日之约",
@@ -293,22 +301,30 @@
       "openDate": "2026-11-03",
       "openDescription": "活动开启后",
       "closeAt": "2026-12-01T14:00:00+08:00",
-      "officialDates": "2026.11.03 活动开启后 — 12.01 14:00"
+      "officialDates": "2026.11.03 活动开启后 — 12.01 14:00（已结束）"
+    },
+    {
+      "cardId": "C03_SR_004",
+      "eventIds": ["BattlePassC03_SR_004"],
+      "newsId": 3771,
+      "officialId": "news_3771",
+      "url": "https://game.ero-labs.global/zh/news.html?id=3771",
+      "eventDetails": {
+        "BattlePassC03_SR_004": {
+          "title": "溯梦拾遗 特别通行证",
+          "summary": [
+            "通行证共30级。完成每日、每周日程及通行证任务可获得点数，免费奖励包含心选券和养成道具。",
+            "以320 ECoin解锁特别通行证后，立即增加10级，并获得限定SR溯梦拾遗、同名头像框和个人主题，以及称号破风战友。"
+          ]
+        }
+      },
+      "openDate": "2026-12-01",
+      "openDescription": "活动开启后",
+      "closeAt": "2026-12-29T14:00:00+08:00",
+      "officialDates": "2026.12.01 活动开启后 — 12.29 14:00"
     }
   ],
-  "upcomingRelease": {
-    "date": "2026-12-01",
-    "announcementId": "news_3727",
-    "cardIds": ["C01_SSR_004", "C01_SSR_005"],
-    "chronicleEventId": "BranchC04_SSR_007",
-    "highlights": [
-      "主线第9章《粉丝与明星》开放。两张新SSR将加入常规心选和神界寻觅。",
-      "《吻落旧痕》将带来限定心选、七日签到和专属小剧场。",
-      "幻影试炼预计开放第51至55层，秘境新增挑战10。符合条件的关卡将逐步显示其他玩家的通关队伍。",
-      "预定新增满星卡面外框、限定羁绊5星头像框，以及指定心选的累计奖励。"
-    ]
-  },
-  "checkedAtTime": "2026-11-28T12:18:02+08:00",
-  "featuredCard": "C01_SSR_007",
-  "featuredDescription": "限时纪事旧时美好，档期至12月1日14:00。"
+  "checkedAtTime": "2026-12-02T00:55:03+08:00",
+  "featuredCard": "C04_SSR_007",
+  "featuredDescription": "限时纪事吻落旧痕，档期至12月15日14:00。"
 }

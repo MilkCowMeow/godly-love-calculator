@@ -36,7 +36,7 @@ class CatalogIntegrityTests(unittest.TestCase):
         return identifier in (row.get('ActivityID', '') + '~' + row.get('ActivityIDs', '')).split('~')
 
     def test_all_activity_relations_have_real_targets(self):
-        self.assertEqual(len(self.cards), 192)
+        self.assertEqual(len(self.cards), 288)
         self.assertEqual(len(self.events), 120)
         for event in self.events.values():
             with self.subTest(event=event['id']):
@@ -80,11 +80,15 @@ class CatalogIntegrityTests(unittest.TestCase):
         for identifier, card in self.cards.items():
             raw, item = self.native[identifier]['raw'], self.native[identifier]['itemRaw']
             if card['availability'] == 'current_base':
-                self.assertFalse(raw['VersionControl'], identifier)
+                if identifier in {'C01_SSR_004','C01_SSR_005'}:
+                    self.assertEqual(raw['VersionControl'], 'Version_' + identifier)
+                    self.assertIn('常规心选与神界寻觅', card['availability_evidence'])
+                else:
+                    self.assertFalse(raw['VersionControl'], identifier)
+                    self.assertFalse(any(token.startswith('Version_') for token in
+                                         (item.get('ActivityID', '') + '~' + item.get('ActivityIDs', '')).split('~')))
                 self.assertFalse(item['VersionControl'], identifier)
                 self.assertIn('Normal' + card['rarity'], item['Tags'].split('~'), identifier)
-                self.assertFalse(any(token.startswith('Version_') for token in
-                                     (item.get('ActivityID', '') + '~' + item.get('ActivityIDs', '')).split('~')))
             if card['availability'] == 'current_announced':
                 self.assertTrue(any(self.events[event].get('card') == identifier for event in current), identifier)
                 self.assertIn(identifier, self.data['eventDates'])
@@ -106,7 +110,7 @@ class CatalogIntegrityTests(unittest.TestCase):
         self.assertEqual(dict(source), self.data['drops'])
         direct = [row for event in self.events.values() for row in event['commodities']
                   if row.get('ItemID') and row.get('ItemCount') and not row.get('Drops')]
-        expected_direct = {'catalog_014774': 75, 'catalog_014866': 75, 'catalog_015084': 102, 'catalog_015480': 102}
+        expected_direct = {'catalog_014774': 75, 'catalog_014866': 75, 'catalog_015084': 102, 'catalog_015480': 102, 'catalog_015795': 125}
         self.assertIn(self.calculator['catalog'], expected_direct)
         self.assertEqual(len(direct), expected_direct[self.calculator['catalog']])
         paired = [row for event in self.events.values() for row in event['commodities']
@@ -126,6 +130,7 @@ class CatalogIntegrityTests(unittest.TestCase):
                                         [card['id'] for card in records])
         self.assertTrue({record['id'] for record in self.data['extraArt']}.isdisjoint(self.cards))
         expected_missing = {f'C03_SR_{number:03}' for number in range(6, 12)}
+        expected_missing.update(card['id'] for card in self.native.values() if card.get('sourcePrototype'))
         self.assertTrue({card['id'] for card in self.cards.values() if not card.get('art')} <= expected_missing)
 
     def test_98_non_r_art_and_thumbnail_pairs_show_the_same_art(self):

@@ -1,4 +1,4 @@
-"""从客户端原表生成普通试炼 1 至 50 层的计算器数据，全程离线。"""
+"""从客户端原表生成已开放普通试炼的计算器数据。"""
 
 from __future__ import annotations
 
@@ -187,10 +187,10 @@ def generate(args):
 
     trials = {}
     actual_ids = {row["ID"] for row in tables["scene"] if re.fullmatch(r"Trial_\d+", row["ID"])}
-    expected_ids = {f"Trial_{floor}" for floor in range(1, 51)}
-    if actual_ids != expected_ids:
-        raise ValueError(f"普通试炼场景集合异常，缺少 {sorted(expected_ids - actual_ids)}，多出 {sorted(actual_ids - expected_ids)}")
-    for floor in range(1, 51):
+    expected_ids = {f"Trial_{floor}" for floor in range(1, args.max_floor + 1)}
+    if expected_ids - actual_ids:
+        raise ValueError(f"普通试炼场景缺少 {sorted(expected_ids - actual_ids)}")
+    for floor in range(1, args.max_floor + 1):
         scene = rows["scene"][f"Trial_{floor}"]
         chapter = rows["chapter"][scene["Chapter"]]
         level, waves, enemies = int(scene["LV"]), [], []
@@ -285,7 +285,7 @@ def generate(args):
 def write_audit(path, result, summary, published):
     lines = [
         "# 普通试炼数据提取核查", "", f"客户端版本：{VERSION}", "",
-        f"覆盖普通试炼第1至50层，共 {summary['enemies']} 个敌方单位，其中首领 {summary['bosses']} 个，随从 {summary['enemies'] - summary['bosses']} 个。",
+        f"覆盖普通试炼第1至{summary['floors']}层，共 {summary['enemies']} 个敌方单位，其中首领 {summary['bosses']} 个，随从 {summary['enemies'] - summary['bosses']} 个。",
         f"等级范围 {summary['minLevel']} 至 {summary['maxLevel']}，每层均为单波，关卡 RoleStatusInfo1/2 和 DynamicField1/2/3 全部为空。", "",
         f"技能闭包 {summary['skills']} 个，状态闭包 {summary['statuses']} 个。相对既有 DATA.skills 新增 {len(summary['newSkills'])} 个技能，相对 DATA.statuses 新增 {len(summary['newStatuses'])} 个状态。",
         "", "## 关键断言", "",
@@ -318,6 +318,7 @@ def main():
     parser.add_argument("--output", type=Path, default=REPO / "src" / "calculator" / "trials.json")
     parser.add_argument("--audit", type=Path, help="可选核查报告输出路径")
     parser.add_argument("--catalog", help="更新资源目录时传入目录名，使用新表生成第50层")
+    parser.add_argument("--max-floor", type=int, default=50, help="官方已开放的普通试炼最高层")
     args = parser.parse_args()
     try:
         print(json.dumps(generate(args), ensure_ascii=False, indent=2))

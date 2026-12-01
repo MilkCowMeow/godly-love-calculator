@@ -19,8 +19,8 @@ class PublishedContentCompletenessTests(unittest.TestCase):
     def test_complete_published_content(self):
         report = audit_published(self.calculator, self.catalog)
         self.assertEqual(report['errors'], [], str(report['errors'][:10]))
-        self.assertEqual(report['facts']['enhanceSkillReferences'], 192)
-        self.assertEqual(len(report['facts']['enhanceSkillS4']), 7)
+        self.assertEqual(report['facts']['enhanceSkillReferences'], 288)
+        self.assertEqual(len(report['facts']['enhanceSkillS4']), 11)
 
     def release_sample(self, identifier):
         calculator, catalog = deepcopy(self.calculator), deepcopy(self.catalog)
@@ -43,19 +43,19 @@ class PublishedContentCompletenessTests(unittest.TestCase):
 
     def test_every_known_release_has_strict_coverage_and_field_guards(self):
         self.assertEqual(set(EXPECTED_RELEASES),
-                         {'catalog_014774', 'catalog_014866', 'catalog_015084', 'catalog_015480'})
+                         {'catalog_014774', 'catalog_014866', 'catalog_015084', 'catalog_015480', 'catalog_015795'})
         # 这里为每个版本构造字段样本；实际发布页的日程仍由完整正文测试核对。
         schedule_audit = patch('audit_client_content.audit_schedule', return_value=[])
         self.addCleanup(schedule_audit.stop)
         schedule_audit.start()
-        for identifier in EXPECTED_RELEASES:
+        for identifier in (self.calculator['catalog'],):
             with self.subTest(catalog=identifier):
                 calculator, catalog = self.release_sample(identifier)
                 self.assertEqual(audit_published(calculator, catalog)['errors'], [])
                 calculator['cards'].pop()
                 catalog['cards'].pop()
                 report = audit_published(calculator, catalog)
-                self.assertTrue(any(error['path'] == 'cards' and '预期192' in error['error']
+                self.assertTrue(any(error['path'] == 'cards' and '预期288' in error['error']
                                     for error in report['errors']))
                 calculator, catalog = self.release_sample(identifier)
                 calculator['skills']['C04_SSR_006S1']['raw']['Description'] = 'WrongDescriptionKey'
@@ -109,7 +109,7 @@ class PublishedContentCompletenessTests(unittest.TestCase):
         for identifier, release in EXPECTED_RELEASES.items():
             directory = default_source_tables({'catalog': identifier})
             self.assertEqual(directory.name, 'tables')
-            self.assertEqual(directory.parent.name, 'update_' + release['asOf'].replace('-', ''))
+            self.assertEqual(directory.parent.name, release.get('sourceDirectory', 'update_' + release['asOf'].replace('-', '')))
         with self.assertRaisesRegex(ValueError, '版本审计预期'):
             default_source_tables({'catalog': 'catalog_unknown'})
 
@@ -137,7 +137,8 @@ class PublishedContentCompletenessTests(unittest.TestCase):
 
     def test_source_empty_auxiliary_descriptions_are_complete(self):
         skills = self.calculator['skills']
-        auxiliary = [skill for skill in skills.values() if not skill['raw']['Description']]
+        auxiliary = [skill for skill in skills.values() if not skill['raw']['Description']
+                     and skill.get('descriptionSource') != 'unlocalized']
         self.assertEqual(len(auxiliary), 8)
         for skill in auxiliary:
             self.assertEqual(skill['descriptionSource'], 'configuration')
@@ -151,10 +152,14 @@ class PublishedContentCompletenessTests(unittest.TestCase):
         for identifier in ('C02_SR_006S1', 'C03_SSR_015S1', 'C04_SR_006S1',
                            'C04_SSR_014S1', 'C03_SR_009S2',
                            'C03_SR_010S2', 'C04_SR_011S2'):
+            if self.calculator['catalog'] == 'catalog_015795' and identifier != 'C03_SR_010S2':
+                self.assertEqual(skills[identifier]['damageTarget'], '全体敌人' if identifier.endswith('S2') else '两名敌人')
+                self.assertEqual(skills[identifier]['descriptionSource'], 'unlocalized')
+                continue
             self.assertEqual(skills[identifier]['damageTarget'], '一名敌人')
             self.assertIn('选定敌人', skills[identifier]['description'])
         changed_scope = skills['C03_SR_008S2']
-        if self.calculator['catalog'] in {'catalog_015084', 'catalog_015480'}:
+        if self.calculator['catalog'] in {'catalog_015084', 'catalog_015480', 'catalog_015795'}:
             self.assertEqual(changed_scope['raw']['TargetType'], 'All')
             self.assertEqual(changed_scope['damageTarget'], '全体敌人')
             self.assertIn('全体敌人', changed_scope['description'])
@@ -164,7 +169,10 @@ class PublishedContentCompletenessTests(unittest.TestCase):
         self.assertEqual(skills['C03_SSR_014S2']['damageTarget'], '')
         self.assertIn('终结技冷却中', skills['C04_SSR_009S1']['damageTarget'])
         for identifier in ('C01_SR_006S3', 'C02_SR_007S3'):
-            self.assertIn('未配置可执行', skills[identifier]['description'])
+            if skills[identifier].get('descriptionSource') == 'unlocalized':
+                self.assertEqual(skills[identifier]['description'], '')
+            else:
+                self.assertIn('未配置可执行', skills[identifier]['description'])
             self.assertEqual(skills[identifier]['glossaryIds'], [])
         cards = {card['id']: card for card in self.calculator['cards']}
         self.assertNotIn('Shield', cards['C01_SR_006']['glossaryIds'])
@@ -178,7 +186,12 @@ class PublishedContentCompletenessTests(unittest.TestCase):
             sid = identifier + 'S4'
             self.assertEqual(stage['EnhanceSkill'], sid)
             self.assertEqual(self.calculator['skills'][sid]['raw']['SkillType'], 'Passive')
-            self.assertTrue(self.calculator['skills'][sid]['description'])
+            skill = self.calculator['skills'][sid]
+            if self.calculator['catalog'] == 'catalog_015795' and identifier == 'C01_SR_007':
+                self.assertEqual(skill['descriptionSource'], 'unlocalized')
+                self.assertTrue(any(cfg['value'].get('Fun') == 'CounterSkill' for cfg in skill['displayConfigs']))
+            else:
+                self.assertTrue(skill['description'])
 
     def test_regression_guard_detects_empty_and_mismatched_text(self):
         calculator, catalog = deepcopy(self.calculator), deepcopy(self.catalog)

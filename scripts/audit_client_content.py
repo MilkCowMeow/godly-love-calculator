@@ -70,6 +70,20 @@ EXPECTED_RELEASES = {
             'C02_SSR_001S2': {'AttRate': '1.44'},
         },
     },
+    'catalog_015795': {
+        'asOf': '2026-12-01', 'sourceDirectory': 'update_20261202',
+        'counts': {'cards': 288, 'playerSkills': 875, 'librarySkills': 881,
+                   'statuses': 102, 'imprintRows': 1440, 'ascendRows': 260},
+        'incompleteCards': 0,
+        'roleFields': {
+            'C04_SSR_004': {'VersionControl': 'Version_C04_SSR_004'},
+            'C04_SSR_005': {'VersionControl': ''},
+        },
+        'skillFields': {
+            'C01_SSR_005S2': {'AttRate': '0.58'},
+            'C04_SSR_006S1': {'Description': 'T_Skill_Description_C04_SSR_006S1'},
+        },
+    },
 }
 APPROVED_CONFIG_CORRECTIONS = {'C03_SSR_012S1'}
 RESIDUAL = re.compile(r'\b(?:T|UI)_[A-Za-z0-9_]+|[\[\]\ufffd]|<[^>]+>|\\n')
@@ -87,7 +101,7 @@ def default_source_tables(calculator):
     release = EXPECTED_RELEASES.get(calculator.get('catalog'))
     if release is None:
         raise ValueError('资源目录缺少已核实的版本审计预期')
-    return ROOT.parents[1] / '_工作目录' / ('update_' + release['asOf'].replace('-', '')) / 'tables'
+    return ROOT.parents[1] / '_工作目录' / release.get('sourceDirectory', 'update_' + release['asOf'].replace('-', '')) / 'tables'
 
 
 def raw_config_view(configs):
@@ -144,6 +158,8 @@ def audit_published(calculator, catalog):
                     require(raw.get(field) == value, identifier + '.raw.' + field,
                             '版本关键原字段与已核实更新不同')
     glossary = {row['id']: row for row in calculator.get('glossary', [])}
+    unannounced = {'future_candidate', 'client_config'}
+    unannounced_skills = {sid for card in cards.values() if card['availability'] in unannounced for sid in card['skills']}
     cat_glossary = {row['id']: row for row in catalog.get('glossary', [])}
     require(bool(glossary), 'glossary', '共享词典为空')
     require(len(glossary) == len(calculator.get('glossary', [])), 'glossary', '词条编号重复')
@@ -153,11 +169,12 @@ def audit_published(calculator, catalog):
         text(entry.get('description'), 'glossary.' + sid + '.description')
     for sid, skill in skills.items():
         text(skill.get('name'), 'skills.' + sid + '.name')
-        text(skill.get('description'), 'skills.' + sid + '.description')
+        can_be_unlocalized = sid in unannounced_skills and skill.get('descriptionSource') == 'unlocalized'
+        text(skill.get('description'), 'skills.' + sid + '.description', required=not can_be_unlocalized)
         ids = skill.get('glossaryIds', [])
         require(ids == sorted(set(ids)), 'skills.' + sid + '.glossaryIds', '词条引用未排序或有重复')
         require(set(ids) <= glossary.keys(), 'skills.' + sid + '.glossaryIds', '引用了未定义词条')
-        if not skill['raw'].get('Description'):
+        if not skill['raw'].get('Description') and not can_be_unlocalized:
             require(skill.get('descriptionSource') == 'configuration', 'skills.' + sid,
                     '源空说明须明确来自配置生成')
     for sid, status in statuses.items():
@@ -217,7 +234,8 @@ def audit_published(calculator, catalog):
                 if sid:
                     facts['enhanceSkillReferences'] += 1
                     require(sid in card['skills'], here + '.EnhanceSkill', '解锁技能不在本卡技能范围')
-                    require(sid in skills and bool(skills[sid]['description']), here + '.EnhanceSkill',
+                    require(sid in skills and (bool(skills[sid]['description']) or
+                            (card['availability'] in unannounced and skills[sid].get('descriptionSource') == 'unlocalized')), here + '.EnhanceSkill',
                             '解锁技能缺少有效说明')
                     if sid.endswith('S4'):
                         facts['enhanceSkillS4'].append(sid)
@@ -323,6 +341,8 @@ def audit_sources(calculator, catalog, tables, locale):
         return found
 
     unresolved_names = []
+    unannounced_skills = {sid for card in calculator['cards'] if card['availability'] in
+                          ('future_candidate', 'client_config') for sid in card['skills']}
     checked_level_rows = 0
     checked_display_rows = 0
     for kind in ('skills', 'statuses'):
@@ -340,7 +360,9 @@ def audit_sources(calculator, catalog, tables, locale):
                 unresolved_names.append({'table': table, 'id': identifier,
                                          'key': raw[name_field], 'published': published['name']})
             if raw['Description']:
-                require(bool(translated_description), kind + '.' + identifier + '.description', '原文索引缺少受保护的中文定义')
+                require(bool(translated_description) or (kind == 'skills' and identifier in unannounced_skills
+                        and published.get('descriptionSource') == 'unlocalized'),
+                        kind + '.' + identifier + '.description', '原文索引缺少受保护的中文定义')
             item = expected[kind][identifier]
             item.update(raw=raw, description=translated_description)
             if translated_name or kind == 'statuses':

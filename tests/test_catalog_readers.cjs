@@ -123,4 +123,4 @@ if(data.checkedAt==='2026-11-28'){
  ui.renderEvents();assert.match(readable('20261128-events-release'),/12\/1更新预告/);
 }
 console.log('通过：更新预告、公告待开放羁绊、未来筛选、活动状态、摘要标签及旧快照兼容。');
-console.log('通过：192张卡牌详情、120项活动详情及角色档案全部真实渲染函数无异常，卡名、技能引用、成长表和正文标记检查通过。');
+console.log(`通过：${data.cards.length}张卡牌详情、${data.events.length}项活动详情及角色档案全部真实渲染函数无异常，卡名、技能引用、成长表和正文标记检查通过。`);

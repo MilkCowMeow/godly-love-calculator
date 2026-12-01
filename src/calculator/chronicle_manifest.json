@@ -1,5 +1,5 @@
 {
-  "catalog": "catalog_015480",
+  "catalog": "catalog_015795",
   "stages": [
     {
       "id": "C02_SSR_006_14",
@@ -25,6 +25,15 @@
       "noticeId": 3719,
       "noticeTitle": "限时纪事活动「旧时美好」正式开始！",
       "noticeURL": "https://game.ero-labs.global/zh/news.html?id=3719"
+    },
+    {
+      "id": "C04_SSR_007_14",
+      "openDate": "2026-12-01",
+      "openDescription": "活动开启后",
+      "closeAt": "2026-12-15T14:00:00+08:00",
+      "noticeId": 3772,
+      "noticeTitle": "限时纪事活动「吻落旧痕」正式开始！",
+      "noticeURL": "https://game.ero-labs.global/zh/news.html?id=3772"
     }
   ]
 }

@@ -50,8 +50,8 @@ class CardCharactersTest(unittest.TestCase):
                     self.assertEqual(set(card['characters']),
                                      {animal_keys[token] for token in raw[card['id']].split('~')})
                     self.assertEqual(card['pair'], ' / '.join(names[key] for key in card['characters']))
-        self.assertEqual(sum(len(c['characters']) == 1 for c in self.catalog['cards']), 128)
-        self.assertEqual(sum(len(c['characters']) == 1 for c in self.calculator['cards']), 128)
+        self.assertEqual(sum(len(c['characters']) == 1 for c in self.catalog['cards']), 184)
+        self.assertEqual(sum(len(c['characters']) == 1 for c in self.calculator['cards']), 184)
         self.assertEqual({c['id'] for c in self.catalog['cards']}, {c['id'] for c in self.calculator['cards']})
 
     def test_item_names_fill_empty_role_names(self):

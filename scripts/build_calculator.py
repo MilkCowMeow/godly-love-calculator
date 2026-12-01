@@ -29,7 +29,8 @@ for stage in data['chronicles'].values():
    art=SRC/'assets'/(enemy['thumb'].split('/')[-1]+'.png')
    if not art.is_file():raise ValueError('纪事敌方头像缺失：'+str(art))
    assets[enemy['thumb']]='data:image/png;base64,'+base64.b64encode(art.read_bytes()).decode()
-if set(trials['trials'])!={str(i) for i in range(1,51)}:raise ValueError('试炼数据须完整覆盖1至50层')
+floor_count=len(trials['trials'])
+if floor_count<50 or set(trials['trials'])!={str(i) for i in range(1,floor_count+1)}:raise ValueError('试炼数据须从第1层连续覆盖至已开放最高层')
 data['trials']=trials['trials']
 if data.get('catalog'):data['tower50']=trials['trials']['50']
 for sid,skill in trials['skills'].items():data['skills'].setdefault(sid,skill)
@@ -50,7 +51,7 @@ fonts='\n'.join(face for face in re.findall(r'@font-face\{[^}]*\}',old) if re.se
 if not fonts:raise ValueError('Missing embedded reading fonts')
 math=json.loads(subprocess.run(['node',str(ROOT/'scripts/render_mechanics.cjs')],cwd=ROOT,capture_output=True,text=True,encoding='utf8',check=True).stdout)
 boss=next(e for e in data['tower50']['enemies'] if e['isBoss']);minion=next(e for e in data['tower50']['enemies'] if not e['isBoss'])
-replacements={'version':data['version'],'cards':len(data['cards']),'skills':len(data['skills']),'statuses':len(data['statuses'])}
+replacements={'trialFloorCount':floor_count,'version':data['version'],'cards':len(data['cards']),'skills':len(data['skills']),'statuses':len(data['statuses'])}
 for label,unit in [('boss',boss),('minion',minion)]:
  for key in ['HP','Attack','Defence','Speed']:replacements[label+key]=format(unit['stats'][key],',.0f')
 mechanics_html=math['html']

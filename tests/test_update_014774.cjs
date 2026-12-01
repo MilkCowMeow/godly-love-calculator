@@ -6,26 +6,28 @@ const releases={
  catalog_014774:{asOf:'2026-10-20',versionGate:'',gift:'Hero/C02_R_002/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C02_SSR_009S1'},
  catalog_014866:{asOf:'2026-10-23',versionGate:'Version_C04_SSR_004',gift:'Hero/C02_R_003/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C04_SSR_006S1'},
  catalog_015084:{asOf:'2026-11-03',versionGate:'Version_C04_SSR_004',gift:'Hero/C02_R_003/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C04_SSR_006S1'},
- catalog_015480:{asOf:'2026-11-17',versionGate:'Version_C04_SSR_004',gift:'Hero/C02_R_003/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C04_SSR_006S1'}
+ catalog_015480:{asOf:'2026-11-17',versionGate:'Version_C04_SSR_004',gift:'Hero/C02_R_003/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C04_SSR_006S1'},
+ catalog_015795:{asOf:'2026-12-01',versionGate:'Version_C04_SSR_004',gift:'Hero/C02_R_003/Sound/C02_R_003_Lvup',descriptionKey:'T_Skill_Description_C04_SSR_006S1'}
 };
 const release=releases[data.catalog];assert.ok(release,'资源版本须有明确回归预期：'+data.catalog);
 assert.equal(catalog.catalog,data.catalog);
 assert.equal(data.asOf,release.asOf);assert.equal(catalog.asof,release.asOf);
-assert.equal(data.cards.length,192);assert.equal(catalog.cards.length,192);
-assert.equal(data.cards.reduce((count,card)=>count+card.skills.length,0),583);
-assert.equal(Object.keys(data.skills).length,586);assert.equal(Object.keys(data.statuses).length,97);
-assert.equal(data.cards.reduce((count,card)=>count+card.imprint.length,0),960);
+const december=data.catalog==='catalog_015795',cardCount=december?288:192;
+assert.equal(data.cards.length,cardCount);assert.equal(catalog.cards.length,cardCount);
+assert.equal(data.cards.reduce((count,card)=>count+card.skills.length,0),december?875:583);
+assert.equal(Object.keys(data.skills).length,december?881:586);assert.equal(Object.keys(data.statuses).length,december?102:97);
+assert.equal(data.cards.reduce((count,card)=>count+card.imprint.length,0),december?1440:960);
 assert.equal(data.cards.reduce((count,card)=>count+card.ascend.length,0),260);
 assert.equal(data.cards.find(c=>c.id==='C04_SSR_004').raw.VersionControl,release.versionGate);
 assert.equal(data.cards.find(c=>c.id==='C02_R_004').raw.GiftSounds,release.gift);
 assert.equal(data.skills.C04_SSR_006S1.raw.Description,release.descriptionKey);
 for(const sid of ['C04_SSR_004S1','C04_SSR_004S2','C04_SSR_004S3']){
- assert.ok(data.skills[sid].description,'指缝柔光删中文键后保留匹配配置的受保护原文：'+sid);
+ assert.ok(data.skills[sid].description||december&&data.skills[sid].descriptionSource==='unlocalized','指缝柔光技能须保留当前译文或记录新版缺失：'+sid);
  assert.equal(catalog.cards.find(c=>c.id==='C04_SSR_004').skills.find(s=>s.id===sid).description,data.skills[sid].description);
 }
 assert.equal(data.publicVariables.BuildinResistance,.1);
-const afterNovember3=['catalog_015084','catalog_015480'].includes(data.catalog),november17=data.catalog==='catalog_015480';
-const featuredCard=november17?'C01_SSR_007':afterNovember3?'C03_SSR_006':'C02_SSR_006';
+const afterNovember3=['catalog_015084','catalog_015480','catalog_015795'].includes(data.catalog),november17=data.catalog==='catalog_015480';
+const featuredCard=december?'C04_SSR_007':november17?'C01_SSR_007':afterNovember3?'C03_SSR_006':'C02_SSR_006';
 if(!november17)assert.equal(data.cards.find(c=>c.id===featuredCard).availability,'current_announced');
 if(afterNovember3)assert.equal(data.cards.find(c=>c.id==='C02_SSR_006').availability,'past_announced');
 assert.equal(data.cards.find(c=>c.id==='C04_SSR_006').availability,'past_announced');
@@ -42,11 +44,20 @@ if(afterNovember3){
  assert.equal(data.skills.C03_SSR_006S2.raw.AttRate,'1.24');assert.equal(data.skills.C02_SSR_001S1.raw.AttRate,'1');assert.equal(data.skills.C02_SSR_001S2.raw.AttRate,'1.44');
  const passive=data.skills.C03_SSR_006S3.configs,revive=passive.find(c=>c.key==='Fun'&&c.value.Fun==='Revive').value;
  assert.equal(revive.Trigger,'SelfDead');assert.deepEqual(revive.ValueConvert,{Rate:.5,Property:'MaxHP'});assert.equal(passive.find(c=>c.key==='AttackFinalRate').value,.08);
- assert.equal(catalog.cards.find(c=>c.id==='C03_SSR_006').availability,november17?'past_announced':'current_announced');assert.match(catalog.eventDates.C03_SSR_006,/11\.17 14:00/);
- for(const id of chronicleIds('C03_SSR_006'))assert.equal(catalog.currentEventIds.includes(id),!november17,id+'开放状态');
+ assert.equal(catalog.cards.find(c=>c.id==='C03_SSR_006').availability,november17||december?'past_announced':'current_announced');assert.match(catalog.eventDates.C03_SSR_006,/11\.17 14:00/);
+ for(const id of chronicleIds('C03_SSR_006'))assert.equal(catalog.currentEventIds.includes(id),!november17&&!december,id+'开放状态');
  assert.ok(!catalog.currentEventIds.includes('BranchC02_SSR_006'));assert.ok(catalog.notices.some(n=>n.id==='news_3677'&&/2026年11月17日\s*14:00/.test(n.text)));
- assert.equal(data.incompleteSourceCards.length,80);assert.equal(new Set(data.incompleteSourceCards.map(c=>c.id)).size,80);
+ assert.equal(data.incompleteSourceCards.length,december?0:80);assert.equal(new Set(data.incompleteSourceCards.map(c=>c.id)).size,december?0:80);
  for(const row of data.incompleteSourceCards){assert.ok(!data.cards.some(c=>c.id===row.id));assert.ok(row.missingSkillIDs.length);assert.ok(row.missingSkillIDs.every(id=>!data.skills[id]));}
+}
+if(december){
+ for(const id of ['C01_SSR_004','C01_SSR_005'])assert.equal(data.cards.find(c=>c.id===id).availability,'current_base');
+ for(const id of [...chronicleIds('C04_SSR_007'),'BattlePassC03_SR_004','ActivitySummonC04_SSR_001'])assert.ok(catalog.currentEventIds.includes(id));
+ assert.equal(data.skills.C01_SSR_005S2.raw.AttRate,'0.58');
+ const spring=data.skills.C01_SSR_005S3.configs[0].value.SubFuns.find(x=>x.FID==='Shield');
+ assert.equal(spring.ValueConvert.Rate,.06);
+ assert.equal(catalog.events.find(e=>e.id==='BranchC04_SSR_007').closeAt,'2026-12-15T14:00:00+08:00');
+ assert.equal(catalog.events.find(e=>e.id==='BattlePassC03_SR_004').closeAt,'2026-12-29T14:00:00+08:00');
 }
 if(november17){
  assert.equal(data.skills.C04_R_100S3.raw.Description,'T_Skill_Description_C01_SR_003S3');
@@ -76,4 +87,4 @@ assert.equal(sim.effectResisted(owner,target,{Fun:'AddStatus',FID:'ReduceAttack'
 sim.data=data;target.props.IgnoreBuildinResist=1;assert.equal(sim.effectResisted(owner,target,{Fun:'AddStatus',FID:'ReduceAttack',IgnoreDodge:true},action,ctx),false);
 assert.ok(Math.abs(B.effectChance(.75,.2,.1)-.675)<1e-6);
 for(const c of data.cards){assert.ok(c.name&&!c.name.startsWith('T_'));const same=catalog.cards.find(x=>x.id===c.id);for(const sid of c.skills){if(!data.skills[sid])continue;assert.deepEqual(same.skills.find(s=>s.id===sid).row,data.skills[sid].raw,'全部卡牌的图鉴技能原表与计算器一致');}}
-console.log(`通过：${data.catalog}双站数据及版本变更、共奏心音8%治疗/4回合冷却、内置抵抗数据驱动、50层敌方抗性、活动档期与192卡技能一致性。`);
+console.log(`通过：${data.catalog}双站数据及版本变更、共奏心音8%治疗/4回合冷却、内置抵抗数据驱动、50层敌方抗性、活动档期与${cardCount}卡技能一致性。`);

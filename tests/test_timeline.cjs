@@ -15,7 +15,7 @@ const failed=teamReports.filter(r=>!r.ok);
 const expectedBlock=r=>r.cards.includes('C02_SSR_020')&&r.error.includes('C02_SSR_020 的强化效果 2_1')&&r.error.includes('C02_SSR_020 的强化效果 2_2');
 console.log(JSON.stringify({baseline:r.total,ATB:quick.rows[0].members.map(m=>m.actions.length),cooldown:main,bossAttack:[bossBase,boss.stats.Attack],mean:mean.total,teamCases:teamReports.length,blocked:failed.filter(expectedBlock).length,failed:failed.filter(r=>!expectedBlock(r))},null,2));
 assert.deepEqual(failed.filter(r=>!expectedBlock(r)),[],'其它配队须正常计算');
-if(data.catalog==='catalog_015795'){
+if(['catalog_015795','catalog_016108'].includes(data.catalog)){
  assert.equal(failed.length,6,'源表有冲突的未开放卡在高星混队时须明确阻断');
  const zero=T.run(data,{...base,members:[member('C02_SSR_020',{imprint:0})],rounds:6},1234);
  assert.equal(zero.ok,true,zero.error);

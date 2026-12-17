@@ -88,7 +88,7 @@
       "description": "攻击选定敌人，以75%基础概率解除全体敌人各2个强化状态后，使全体敌人附加枷锁（2回合）和2个浸毒（2回合）。"
     },
     "C03_SR_010S2": {
-      "fingerprint": "f72cd7a2b00fa56f41b05f0bc1f0cca404fad2de6ebe70b19804bd0a407b6c28",
+      "fingerprint": "f344c48a6d06e6e97f794c0c3f295d03b498bab12bdf24d58134c57d2740833a",
       "clientDescription": "攻击全体敌人并以 75% 机率造成速度下降( 2 回合)，全体成员附加速度提升( 2 回合)",
       "description": "攻击选定敌人，以75%基础概率使全体敌人速度下降（2回合），全体我方成员附加速度提升（2回合）。"
     },
@@ -108,7 +108,7 @@
       "description": "当前客户端未配置可执行的被动效果。"
     },
     "C02_SR_007S3": {
-      "fingerprint": "8c750499e5f58e748460738c5692eb2aeb6c7ae6f1e9f9f98e37b890ed143cec",
+      "fingerprint": "796cf8512be3e332ba88148617141df054c5f3fe6ab4e217b1d8f7f3c683470a",
       "clientDescription": "成员受到攻击后，若生命为 80% 以下时，对该成员附加防御提升( 2 回合)。每 3 回合只会发生 1 次",
       "description": "当前客户端未配置可执行的被动效果。"
     },
@@ -133,12 +133,12 @@
       "description": "自身除外的我方成员死亡时，全体我方成员附加护罩（2回合）和免绝（2回合）。每4回合触发1次。"
     },
     "C03_SSR_014S2": {
-      "fingerprint": "67ccbaa0d4b320f91d7b7530050367662a28186a0cd5988a0c634062b024af90",
+      "fingerprint": "2186de8217b45da9fca58bfa176cd5f03aefada61787d68a53bfccf939ce1217",
       "clientDescription": "全体成员的弱化状态减少 2 回合后，攻击全体敌人造成技能冷却时间增加 1 回合，全体成员行动值提升 10%",
       "description": "全体我方成员的弱化状态减少2回合，行动值提升10%；敌人若拥有本技能，则其冷却时间增加1回合。"
     },
     "C04_SSR_015S2": {
-      "fingerprint": "537a01a2938e7be813090784704f0fce2871584f9857f95e2e0b0c1790f72589",
+      "fingerprint": "8ff1a1901c2aea7017c3bf665ff5fdb394ecfe10a8c3a01a8f82cdb78b469e8a",
       "clientDescription": "攻击敌人造成技能冷却时间增加 1 回合，全体成员行动值提升 10%、附加技能伤害无效 1 次",
       "description": "攻击选定敌人，全体我方成员行动值提升10%，并附加技能伤害无效1次；目标若拥有本技能，则其冷却时间增加1回合。"
     },

@@ -44,8 +44,12 @@ const nostalgiaOnly={chronicles:{[nostalgiaID]:nostalgia}};
 assert.equal(T.currentChronicle(nostalgiaOnly,'2026-12-01T13:59:59+08:00').id,nostalgiaID);
 assert.equal(T.currentChronicle(nostalgiaOnly,'2026-12-01T14:00:00+08:00'),null,'the official ending instant remains exclusive');
 assert.equal(T.currentChronicle(data,'2026-12-02T12:00:00+08:00').id,scarsID);
-assert.equal(T.currentChronicle(data,'2026-12-15T13:59:59+08:00').id,scarsID);
-assert.equal(T.currentChronicle(data,'2026-12-15T14:00:00+08:00'),null);
+const scarsOnly={chronicles:{[scarsID]:scars}};
+assert.equal(T.currentChronicle(scarsOnly,'2026-12-15T13:59:59+08:00').id,scarsID);
+assert.equal(T.currentChronicle(scarsOnly,'2026-12-15T14:00:00+08:00'),null);
+assert.equal(T.currentChronicle(data,'2026-12-15T14:00:00+08:00').id,'C02_SSR_007_14');
+assert.equal(T.currentChronicle(data,'2026-12-29T13:59:59+08:00').id,'C02_SSR_007_14');
+assert.equal(T.currentChronicle(data,'2026-12-29T14:00:00+08:00'),null);
 
 const rates=[.1,.15,.2,.3,.4,.5];
 for(let stars=0;stars<=5;stars++){
@@ -228,5 +232,8 @@ const currentScars=context.selectTarget('chronicle','2026-12-02T12:00:00+08:00')
 assert.equal(currentScars.plan.chronicleStage,scarsID);
 assert.equal(context.targetLabel(currentScars.plan),'吻落旧痕 末关');
 assert.equal(context.importPlan(currentScars.plan).chronicleStage,scarsID);
+const memory=context.selectTarget('chronicle','2026-12-17T10:00:00+08:00');
+assert.equal(memory.plan.chronicleStage,'C02_SSR_007_14');
+assert.equal(context.targetLabel(memory.plan),'留年心间 末关');
 assert.throws(()=>context.importPlan({...plan,target:'unknown'}),/对手类型/);
 console.log(`通过：纪事档期、原始Boss、0～5星场内增益与80级提升、手填覆盖、HP初始化、${combats}组战斗、场景隔离及方案往返。`);

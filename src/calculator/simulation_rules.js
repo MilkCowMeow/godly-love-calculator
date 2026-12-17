@@ -179,9 +179,15 @@ function install(S){const P=S.prototype,select0=P.select;
       else {const ids=f.FIDs?.length?f.FIDs:[f.FID];success=this.removeStatuses(owner,target,s=>fun==='RemoveBuf'?this.statusType(s)==='Buff':fun==='RemoveDeBuf'?this.statusType(s)==='DeBuff':ids.includes(s.id),val,fun==='RemoveBuf'?'驱散增益':fun==='RemoveDeBuf'?'净化负面状态':'移除指定状态',action,{...f,_resistChecked:true}).length>0;}
      }
      else if(fun==='AddTime'){
-      if(val<0&&this.effectResisted(owner,target,f,action,ctx))success=false;
-      else if(target.props.AntiAddTime)success=false;
-      else {target.progress=F(Math.max(0,F(target.progress+val)));this.refresh(target);this.log('gauge',owner,target,'行动值 '+(val>=0?'+':'')+Math.round(val*100)+'%');}
+      // 原版 AddTime 只对跨阵营效果判定抵抗。自降行动值与正向推进各有独立的免疫属性。
+      if(owner.camp!==target.camp&&this.effectResisted(owner,target,f,action,ctx))success=false;
+      else if(val<0?target.props.AntiReduceTime:target.props.AntiAddTime)success=false;
+      else {
+       const bonus=N(target.props.AddTimeRate);
+       const delta=val<0?val:F(val*F(1+(target.props.AntiNegativeAddTime?Math.max(0,bonus):bonus)));
+       target.progress=F(Math.max(0,F(target.progress+delta)));this.refresh(target);
+       this.log('gauge',owner,target,'行动值 '+(delta>=0?'+':'')+Math.round(delta*100)+'%');
+      }
      }
      else if(fun==='AddRound'){this.extraRounds.push(target.uid);this.log('extra',owner,target,'获得额外回合');}
      else if(fun==='ReSetSkillCoolDown'){const id=f.FID;if(this.data.skills[id])target.cooldowns[id]=N(this.data.skills[id].raw.CoolDown);else success=false;}

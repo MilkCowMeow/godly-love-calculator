@@ -115,8 +115,8 @@ function scanOfficial(configs,label){for(const config of configs||[])if(config.k
 for(const [identifier,skill]of Object.entries(data.skills))scanOfficial(skill.configs,'skill:'+identifier);
 for(const [identifier,status]of Object.entries(data.statuses))scanOfficial(status.configs,'status:'+identifier);
 for(const nativeCard of data.cards){scanOfficial(nativeCard.configs,'role:'+nativeCard.id);for(const kind of ['imprint','ascend'])for(const stage of nativeCard[kind]||[])scanOfficial(stage.configs,kind+':'+nativeCard.id+'@'+stage.LV);}
-const postNovember3SkillLayout=['catalog_015084','catalog_015480','catalog_015795'].includes(data.catalog);
-const malformedSkillFields=data.catalog==='catalog_015795'
+const postNovember3SkillLayout=['catalog_015084','catalog_015480','catalog_015795','catalog_016108'].includes(data.catalog);
+const malformedSkillFields=['catalog_015795','catalog_016108'].includes(data.catalog)
  ? ['skill:C03_R_112S3.DynamicField1']
  : [];
 if(malformedSkillFields.length){

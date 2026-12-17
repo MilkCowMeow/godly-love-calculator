@@ -97,7 +97,8 @@ def calculator_thumb(card):
             key = hashlib.sha256(raw).hexdigest()[:16]
             assets[key] = 'data:image/webp;base64,' + base64.b64encode(raw).decode()
             return key
-    return previous.get(card['id'], {}).get('calculatorThumb') or asset(card.get('thumb'))
+    entry = previous.get(card['id'], {})
+    return entry.get('calculatorThumb') or entry.get('thumb') or asset(card.get('thumb'))
 
 
 def base_stats(row):
@@ -151,7 +152,7 @@ def make_r_card(card):
             'availability_evidence': '角色与道具均无版本门槛，道具配置含 NormalR 常驻标签。'
                 if base else '客户端已配置此卡，但未取得对应的开放公告或常驻池标签。',
             'item_tags': tags, 'version_gate': item['VersionControl'] or card['raw']['VersionControl'],
-            'limited_kind': '常驻 R 卡' if base else 'R 卡', 'related_activities': [],
+            'limited_kind': '常驻 R 卡' if base else '节日 R 卡' if card['id'].startswith('Q_R_') else 'R 卡', 'related_activities': [],
             'art': art, 'thumb': r_thumbnail(card, art), 'calculatorThumb': calculator_thumb(card), 'artNote': '',
             'elementIcon': asset(client['elementIcons'][card['element']]),
             'jobIcon': asset(client['jobIcons'][card['job']]),

@@ -1,5 +1,5 @@
 {
-  "catalog": "catalog_015795",
+  "catalog": "catalog_016108",
   "stages": [
     {
       "id": "C02_SSR_006_14",
@@ -34,6 +34,15 @@
       "noticeId": 3772,
       "noticeTitle": "限时纪事活动「吻落旧痕」正式开始！",
       "noticeURL": "https://game.ero-labs.global/zh/news.html?id=3772"
+    },
+    {
+      "id": "C02_SSR_007_14",
+      "openDate": "2026-12-15",
+      "openDescription": "活动开启后",
+      "closeAt": "2026-12-29T14:00:00+08:00",
+      "noticeId": 3820,
+      "noticeTitle": "限时纪事活动「留年心间」正式开始！",
+      "noticeURL": "https://game.ero-labs.global/zh/news.html?id=3820"
     }
   ]
 }

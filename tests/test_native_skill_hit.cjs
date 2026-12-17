@@ -35,7 +35,7 @@ for(const [cardID,skillID]of [['C03_SSR_014','C03_SSR_014S2'],['C04_SSR_015','C0
 }
 // 友方全体空FID减冷却，只有拥有本技能的施放者命中。
 {
- const cardId=data.catalog==='catalog_015795'?'C01_SR_010':'C01_SR_008';
+ const cardId=['catalog_015795','catalog_016108'].includes(data.catalog)?'C01_SR_010':'C01_SR_008';
  const sim=setup([cardId,'C01_SSR_001'],'dummy'),owner=sim.units[0],friend=sim.units[1],skill=data.skills[cardId+'S2'];
  const fun=C.configFunctions(skill.configs,skill.id).find(f=>f.Fun==='AddSkillCoolDown');assert.ok(fun);assert.ok(!fun.FID);
  assert.equal(fun.TargetCamp,'My');assert.equal(fun.Target,'All');

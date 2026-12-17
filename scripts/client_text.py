@@ -61,7 +61,7 @@ def clean_text(value, convert=lambda value: value):
     # 原表个别链接带有重复的右括号，链接解析后只清理无配对的残留。
     if '[' not in value:
         value = value.replace(']', '')
-    return convert(value)
+    return convert(value).replace('馀温悸动', '余温悸动')
 
 
 class ClientText:

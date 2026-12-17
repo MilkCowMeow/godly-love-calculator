@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "catalog": "catalog_015795",
-  "sourceAsOf": "2026-12-01",
-  "checkedAt": "2026-12-02",
-  "catalogSHA256": "75e19376a7785af864f091060fef37da67d4907d2fa8d0853f8642c3db02a4ed",
+  "catalog": "catalog_016108",
+  "sourceAsOf": "2026-12-15",
+  "checkedAt": "2026-12-17",
+  "catalogSHA256": "35804f2ccf0bbf88d92538d43c5cf8699671f4ea521bdee7ab000cc8536fd086",
   "currentEventIds": [
-    "BranchC04_SSR_007",
-    "ActivitySummonC04_SSR_007",
-    "ActivitySignInC04_SSR_007",
+    "BranchC02_SSR_007",
+    "ActivitySummonC02_SSR_007",
+    "ActivitySignInC02_SSR_007",
     "BattlePassC03_SR_004",
-    "ActivitySummonC04_SSR_001"
+    "ActivitySummonC01_SSR_002"
   ],
   "cards": {
     "C01_SSR_004": {
@@ -38,15 +38,15 @@
     },
     "C04_SSR_001": {
       "availability": "current_base",
-      "status": "常驻羁绊，当前限时UP",
-      "limited_kind": "常驻羁绊，当前限时UP",
-      "availability_evidence": "常驻池含意外之吻，官方11月24日公告开放限时心选，至12月8日05:00（UTC+8）。"
+      "status": "基础常驻羁绊",
+      "limited_kind": "常驻池羁绊",
+      "availability_evidence": "常驻池含意外之吻，本轮限时心选已于12月8日05:00（UTC+8）结束。"
     },
     "C04_SSR_007": {
-      "availability": "current_announced",
-      "status": "当前限定纪事",
-      "limited_kind": "纪事限定SSR羁绊",
-      "availability_evidence": "官方纪事、限定心选和七日签到于12月1日活动开启后开放，至12月15日14:00（UTC+8）。"
+      "availability": "past_announced",
+      "status": "往期限定纪事",
+      "limited_kind": "往期纪事限定",
+      "availability_evidence": "吻落旧痕纪事、限定心选和签到已于12月15日14:00（UTC+8）结束。"
     },
     "C03_SR_004": {
       "availability": "current_announced",
@@ -101,6 +101,18 @@
       "status": "基础常驻羁绊",
       "limited_kind": "常驻池羁绊",
       "availability_evidence": "015084角色与道具配置均无版本门槛，道具含NormalSSR与BasicSSR常驻池标签。"
+    },
+    "C01_SSR_002": {
+      "availability": "current_base",
+      "status": "常驻羁绊，当前限时UP",
+      "limited_kind": "常驻羁绊，当前限时UP",
+      "availability_evidence": "余温悸动限时心选于12月8日开启，至12月22日05:00（UTC+8）。"
+    },
+    "C02_SSR_007": {
+      "availability": "current_announced",
+      "status": "当前限定纪事",
+      "limited_kind": "纪事限定SSR羁绊",
+      "availability_evidence": "留年心间纪事、限定心选和七日签到于12月15日开启，至12月29日14:00（UTC+8）。"
     }
   },
   "windows": [
@@ -160,7 +172,9 @@
     },
     {
       "cardId": "C04_SSR_001",
-      "eventIds": ["ActivitySummonC04_SSR_001"],
+      "eventIds": [
+        "ActivitySummonC04_SSR_001"
+      ],
       "newsId": 3745,
       "officialId": "news_3745",
       "url": "https://game.ero-labs.global/zh/news.html?id=3745",
@@ -177,7 +191,7 @@
       "openDate": "2026-11-24",
       "openDescription": "活动开启后",
       "closeAt": "2026-12-08T05:00:00+08:00",
-      "officialDates": "2026.11.24 活动开启后 — 12.08 05:00"
+      "officialDates": "2026.11.24 活动开启后 — 12.08 05:00（已结束）"
     },
     {
       "cardId": "C03_SSR_001",
@@ -249,7 +263,9 @@
         },
         "ActivitySignInC01_SSR_007": {
           "title": "旧时美好 七日之约",
-          "summary": ["活动期间累计签到七日可获得本期限时心选券及养成道具。"]
+          "summary": [
+            "活动期间累计签到七日可获得本期限时心选券及养成道具。"
+          ]
         }
       },
       "openDate": "2026-11-17",
@@ -259,7 +275,11 @@
     },
     {
       "cardId": "C04_SSR_007",
-      "eventIds": ["BranchC04_SSR_007", "ActivitySummonC04_SSR_007", "ActivitySignInC04_SSR_007"],
+      "eventIds": [
+        "BranchC04_SSR_007",
+        "ActivitySummonC04_SSR_007",
+        "ActivitySignInC04_SSR_007"
+      ],
       "newsId": 3772,
       "officialId": "news_3772",
       "url": "https://game.ero-labs.global/zh/news.html?id=3772",
@@ -282,13 +302,15 @@
         },
         "ActivitySignInC04_SSR_007": {
           "title": "吻落旧痕 七日之约",
-          "summary": ["活动期间累计签到七日可获得本期限时心选券及养成道具。"]
+          "summary": [
+            "活动期间累计签到七日可获得本期限时心选券及养成道具。"
+          ]
         }
       },
       "openDate": "2026-12-01",
       "openDescription": "活动开启后",
       "closeAt": "2026-12-15T14:00:00+08:00",
-      "officialDates": "2026.12.01 活动开启后 — 12.15 14:00"
+      "officialDates": "2026.12.01 活动开启后 — 12.15 14:00（已结束）"
     },
     {
       "cardId": "C04_SR_004",
@@ -305,7 +327,9 @@
     },
     {
       "cardId": "C03_SR_004",
-      "eventIds": ["BattlePassC03_SR_004"],
+      "eventIds": [
+        "BattlePassC03_SR_004"
+      ],
       "newsId": 3771,
       "officialId": "news_3771",
       "url": "https://game.ero-labs.global/zh/news.html?id=3771",
@@ -322,9 +346,72 @@
       "openDescription": "活动开启后",
       "closeAt": "2026-12-29T14:00:00+08:00",
       "officialDates": "2026.12.01 活动开启后 — 12.29 14:00"
+    },
+    {
+      "cardId": "C01_SSR_002",
+      "eventIds": [
+        "ActivitySummonC01_SSR_002"
+      ],
+      "newsId": 3786,
+      "officialId": "news_3786",
+      "url": "https://game.ero-labs.global/zh/news.html?id=3786",
+      "eventDetails": {
+        "ActivitySummonC01_SSR_002": {
+          "title": "余温悸动 限时心选",
+          "summary": [
+            "SSR基础概率1%，含保底的综合概率为2.1%。抽中SSR时有50%概率获得余温悸动。",
+            "连续60抽未获得SSR后，从第61抽起逐次提高概率，最晚第70抽获得SSR。抽到SSR后概率重置。",
+            "每10抽至少获得1张SR或SSR。累计心选可领取本期心选券，达到400抽可额外领取1张SSR余温悸动。"
+          ]
+        }
+      },
+      "openDate": "2026-12-08",
+      "openDescription": "活动开启后",
+      "closeAt": "2026-12-22T05:00:00+08:00",
+      "officialDates": "2026.12.08 活动开启后 — 12.22 05:00"
+    },
+    {
+      "cardId": "C02_SSR_007",
+      "eventIds": [
+        "BranchC02_SSR_007",
+        "ActivitySummonC02_SSR_007",
+        "ActivitySignInC02_SSR_007"
+      ],
+      "newsId": 3820,
+      "officialId": "news_3820",
+      "url": "https://game.ero-labs.global/zh/news.html?id=3820",
+      "eventDetails": {
+        "BranchC02_SSR_007": {
+          "title": "留年心间 限时纪事",
+          "summary": [
+            "塞恩与夏暮的限定纪事。S2可试用留年心间，完成全部纪事任务可获得400钻石。",
+            "护念绷带可在商店兑换本期心选券、专属称号、粉丝团状态和养成道具。",
+            "携带留年心间时，这张卡按80级参战，并按星级提升全队攻击、生命和代币收益。"
+          ]
+        },
+        "ActivitySummonC02_SSR_007": {
+          "title": "留年心间 限定心选",
+          "summary": [
+            "SSR基础概率1%，含保底的综合概率为2.1%。抽中SSR时有50%概率获得留年心间。",
+            "连续60抽未获得SSR后，从第61抽起逐次提高概率，最晚第70抽获得SSR。抽到SSR后概率重置。",
+            "每10抽至少获得1张SR或SSR。累计心选可领取本期心选券，达到400抽可额外领取1张SSR留年心间。",
+            "本期闪耀心选券仅适用于留年心间限定心选。活动结束后限定羁绊暂无其他获取途径。"
+          ]
+        },
+        "ActivitySignInC02_SSR_007": {
+          "title": "留年心间 七日之约",
+          "summary": [
+            "活动期间累计签到七日，可获得留年心间专用闪耀心选券和养成道具。"
+          ]
+        }
+      },
+      "openDate": "2026-12-15",
+      "openDescription": "活动开启后",
+      "closeAt": "2026-12-29T14:00:00+08:00",
+      "officialDates": "2026.12.15 活动开启后 — 12.29 14:00"
     }
   ],
-  "checkedAtTime": "2026-12-02T00:55:03+08:00",
-  "featuredCard": "C04_SSR_007",
-  "featuredDescription": "限时纪事吻落旧痕，档期至12月15日14:00。"
+  "checkedAtTime": "2026-12-17T11:04:02+08:00",
+  "featuredCard": "C02_SSR_007",
+  "featuredDescription": "留年心间限时纪事开放至12月29日14:00。"
 }

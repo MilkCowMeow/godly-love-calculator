@@ -84,6 +84,30 @@ EXPECTED_RELEASES = {
             'C04_SSR_006S1': {'Description': 'T_Skill_Description_C04_SSR_006S1'},
         },
     },
+    'catalog_016108': {
+        'asOf': '2026-12-15', 'sourceDirectory': 'update_20261217',
+        'counts': {'cards': 304, 'playerSkills': 923, 'librarySkills': 929,
+                   'statuses': 102, 'imprintRows': 1520, 'ascendRows': 260},
+        'incompleteCards': 0,
+        'roleFields': {
+            'C04_SSR_004': {'VersionControl': 'Version_C04_SSR_004'},
+            'C04_SSR_005': {'VersionControl': ''},
+            'Q_R_002': {'Represents': 'Human~Octopus', 'VersionControl': 'Version_Q_R_002'},
+        },
+        'skillFields': {
+            'C04_SSR_006S1': {'Description': 'T_Skill_Description_C04_SSR_006S1'},
+            'C02_SSR_001S1': {'AttRate': '1.2'},
+            'C02_SSR_001S2': {'AttRate': '1.8'},
+            'C02_SSR_001S3': {'AttRate': '1.2'},
+            'C02_SSR_002S1': {'AttRate': '1.06'},
+            'C02_SSR_002S2': {'AttRate': '1.8'},
+            'C02_SSR_004S1': {'AttRate': '0.63'},
+            'C02_SSR_004S2': {'AttRate': '1.28', 'CoolDown': '4'},
+            'C02_SSR_007S1': {'AttRate': '0.31'},
+            'C02_SSR_007S2': {'AttRate': '0.78', 'CoolDown': '4'},
+            'C02_SSR_007S3': {'CoolDown': '3'},
+        },
+    },
 }
 APPROVED_CONFIG_CORRECTIONS = {'C03_SSR_012S1'}
 RESIDUAL = re.compile(r'\b(?:T|UI)_[A-Za-z0-9_]+|[\[\]\ufffd]|<[^>]+>|\\n')
@@ -283,7 +307,7 @@ def audit_sources(calculator, catalog, tables, locale):
         if not ok:
             errors.append({'path': path, 'error': detail})
 
-    player_ids = {identifier for identifier in maps['role'] if re.fullmatch(r'C\d+_(?:SSR|SR|R)_\d+', identifier)}
+    player_ids = {identifier for identifier in maps['role'] if re.fullmatch(r'(?:C\d+_(?:SSR|SR|R)|Q_R)_\d+', identifier)}
     incomplete = []
     for identifier in sorted(player_ids):
         raw = maps['role'][identifier]

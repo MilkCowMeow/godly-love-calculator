@@ -48,9 +48,9 @@ class ChronicleDataTests(unittest.TestCase):
                 self.assertTrue(set(enemy['skills']) <= set(stage['skills']))
             self.assertEqual([tier['hpRate'] for tier in stage['sceneRules'][0]['tiers']], [.1, .15, .2, .3, .4, .5])
             self.assertEqual([tier['attackRate'] for tier in stage['sceneRules'][0]['tiers']], [.1, .15, .2, .3, .4, .5])
-        self.assertEqual(self.snapshot['catalog'], 'catalog_015795')
+        self.assertEqual(self.snapshot['catalog'], 'catalog_016108')
         self.assertEqual(set(self.snapshot['chronicles']), {
-            'C02_SSR_006_14', 'C03_SSR_006_14', 'C01_SSR_007_14', 'C04_SSR_007_14',
+            'C02_SSR_006_14', 'C03_SSR_006_14', 'C01_SSR_007_14', 'C04_SSR_007_14', 'C02_SSR_007_14',
         })
         heat = self.snapshot['chronicles']['C03_SSR_006_14']
         self.assertEqual(heat['activityName'], '热汗缠绵')
@@ -78,6 +78,18 @@ class ChronicleDataTests(unittest.TestCase):
         self.assertEqual((basic['TargetType'], basic['AttRate'], ultimate['AttRate'], ultimate['CoolDown']),
                          ('RandomTwo', '0.72', '1.8', '2'))
         self.assertEqual(nostalgia['sceneRules'][0]['cardId'], 'C01_SSR_007')
+
+    def test_december_chest_boss(self):
+        stage = self.snapshot['chronicles']['C02_SSR_007_14']
+        self.assertEqual(stage['activityName'], '留年心间')
+        self.assertEqual(stage['availability']['noticeId'], 3820)
+        self.assertEqual(stage['closeAt'], '2026-12-29T14:00:00+08:00')
+        boss, = stage['enemies']
+        self.assertEqual((boss['id'], boss['name'], boss['thumb']),
+                         ('MB005_3_C02_SSR_007', '翡翠宝箱', 'chronicle/MB005_3_icon'))
+        self.assertEqual([boss['stats'][stat] for stat in ('MaxHP', 'Attack', 'Defence', 'Speed')],
+                         [30906, 4620, 10800, 3360])
+        self.assertEqual(stage['sceneRules'][0]['cardId'], 'C02_SSR_007')
 
     def test_old_scars_boss(self):
         stage = self.snapshot['chronicles']['C04_SSR_007_14']

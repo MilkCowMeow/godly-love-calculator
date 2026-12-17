@@ -19,7 +19,7 @@ class PublishedContentCompletenessTests(unittest.TestCase):
     def test_complete_published_content(self):
         report = audit_published(self.calculator, self.catalog)
         self.assertEqual(report['errors'], [], str(report['errors'][:10]))
-        self.assertEqual(report['facts']['enhanceSkillReferences'], 288)
+        self.assertEqual(report['facts']['enhanceSkillReferences'], 304)
         self.assertEqual(len(report['facts']['enhanceSkillS4']), 11)
 
     def release_sample(self, identifier):
@@ -43,7 +43,7 @@ class PublishedContentCompletenessTests(unittest.TestCase):
 
     def test_every_known_release_has_strict_coverage_and_field_guards(self):
         self.assertEqual(set(EXPECTED_RELEASES),
-                         {'catalog_014774', 'catalog_014866', 'catalog_015084', 'catalog_015480', 'catalog_015795'})
+                         {'catalog_014774', 'catalog_014866', 'catalog_015084', 'catalog_015480', 'catalog_015795', 'catalog_016108'})
         # 这里为每个版本构造字段样本；实际发布页的日程仍由完整正文测试核对。
         schedule_audit = patch('audit_client_content.audit_schedule', return_value=[])
         self.addCleanup(schedule_audit.stop)
@@ -55,7 +55,7 @@ class PublishedContentCompletenessTests(unittest.TestCase):
                 calculator['cards'].pop()
                 catalog['cards'].pop()
                 report = audit_published(calculator, catalog)
-                self.assertTrue(any(error['path'] == 'cards' and '预期288' in error['error']
+                self.assertTrue(any(error['path'] == 'cards' and '预期304' in error['error']
                                     for error in report['errors']))
                 calculator, catalog = self.release_sample(identifier)
                 calculator['skills']['C04_SSR_006S1']['raw']['Description'] = 'WrongDescriptionKey'
@@ -152,14 +152,14 @@ class PublishedContentCompletenessTests(unittest.TestCase):
         for identifier in ('C02_SR_006S1', 'C03_SSR_015S1', 'C04_SR_006S1',
                            'C04_SSR_014S1', 'C03_SR_009S2',
                            'C03_SR_010S2', 'C04_SR_011S2'):
-            if self.calculator['catalog'] == 'catalog_015795' and identifier != 'C03_SR_010S2':
+            if self.calculator['catalog'] in {'catalog_015795', 'catalog_016108'} and identifier != 'C03_SR_010S2':
                 self.assertEqual(skills[identifier]['damageTarget'], '全体敌人' if identifier.endswith('S2') else '两名敌人')
                 self.assertEqual(skills[identifier]['descriptionSource'], 'unlocalized')
                 continue
             self.assertEqual(skills[identifier]['damageTarget'], '一名敌人')
             self.assertIn('选定敌人', skills[identifier]['description'])
         changed_scope = skills['C03_SR_008S2']
-        if self.calculator['catalog'] in {'catalog_015084', 'catalog_015480', 'catalog_015795'}:
+        if self.calculator['catalog'] in {'catalog_015084', 'catalog_015480', 'catalog_015795', 'catalog_016108'}:
             self.assertEqual(changed_scope['raw']['TargetType'], 'All')
             self.assertEqual(changed_scope['damageTarget'], '全体敌人')
             self.assertIn('全体敌人', changed_scope['description'])
@@ -187,7 +187,7 @@ class PublishedContentCompletenessTests(unittest.TestCase):
             self.assertEqual(stage['EnhanceSkill'], sid)
             self.assertEqual(self.calculator['skills'][sid]['raw']['SkillType'], 'Passive')
             skill = self.calculator['skills'][sid]
-            if self.calculator['catalog'] == 'catalog_015795' and identifier == 'C01_SR_007':
+            if self.calculator['catalog'] in {'catalog_015795', 'catalog_016108'} and identifier == 'C01_SR_007':
                 self.assertEqual(skill['descriptionSource'], 'unlocalized')
                 self.assertTrue(any(cfg['value'].get('Fun') == 'CounterSkill' for cfg in skill['displayConfigs']))
             else:

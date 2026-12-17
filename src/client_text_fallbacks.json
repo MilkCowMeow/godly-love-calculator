@@ -22,7 +22,8 @@
     "verified/catalog_015084/skill.txt": "f6e3f6dada35307d5d603693e34dd680f4dc0a0acb4dd55173791962a224e352",
     "verified/catalog_015084/CHS": "1075365ca48ee3799636a6ec06b883b6b22ac325aa0dfdda99031e67a8bd3273",
     "verified/catalog_015084/CHT": "980a1db1ed2617cd98551038d1216dfd9b2340a3fa949a956f755a63be258459",
-    "verified/catalog_015084/ENG": "45b02babac871d91cb5e1c52ec4b6b78fe6e5fb273aa6edd0c40fb18dc44270f"
+    "verified/catalog_015084/ENG": "45b02babac871d91cb5e1c52ec4b6b78fe6e5fb273aa6edd0c40fb18dc44270f",
+    "016108/skill.txt": "cbf0d9633da31ad8cad84fa4578ee69a8463ab6a9fa02c5d656a14269f198517"
   },
   "records": {
     "T_Skill_Description_C01_R_008S1": {
@@ -31,7 +32,12 @@
         {
           "table": "skill",
           "key": "C01_R_008S1",
-          "fingerprint": "8e9026eac6e2f9e4621ddc0d8cb7fa24f38846bb9422f543373974dccb4b25b8"
+          "fingerprint": "473704a7bbcc34d8ca9a529b1393e0514920b8002c5fc3491a81ed58ef107360"
+        },
+        {
+          "table": "skill",
+          "key": "C04_R_014S1",
+          "fingerprint": "4d0f4daaac3c131c3843557195e0cec9e6a110d1644af991501704c8619a0019"
         }
       ]
     },
@@ -61,7 +67,7 @@
         {
           "table": "skill",
           "key": "C01_R_009S2",
-          "fingerprint": "73cceaa7bd0c7d0af1fe9369537c45af2e8c9544514805271c578669c117df1c"
+          "fingerprint": "1219931b8e8ea3ca258e47d7dec62d87caa340bc690e1f97e7cbd61e4a834444"
         }
       ]
     },
@@ -96,7 +102,7 @@
         {
           "table": "skill",
           "key": "C01_R_108S2",
-          "fingerprint": "d32698958702fe2c7f62d5c3f194258e4e0429d5e49cc2adb05bb7768aca3d2d"
+          "fingerprint": "f7de2286bb6176932b8c4c5b959442f2526b63a55295b3f487afe2e6b099449a"
         }
       ]
     },
@@ -116,7 +122,7 @@
         {
           "table": "skill",
           "key": "C01_R_109S2",
-          "fingerprint": "9a2708a5214208d5a2d961d483217c8e4e135f08f92d0a3376b870d133520143"
+          "fingerprint": "2514658a044675e52ada90fdca87c7544daea37e3a351f38fe0ddb33d5e6528b"
         }
       ]
     },
@@ -186,7 +192,7 @@
         {
           "table": "skill",
           "key": "C01_SR_007S1",
-          "fingerprint": "d4a761921d853e382b09e0affee85b538eba02ada0f48790005e3029766b2935"
+          "fingerprint": "e74ecfc22837dcc6427fb6e872aa19605fd5229e0d2acc7fbb734fcdca4364d5"
         }
       ]
     },
@@ -196,7 +202,7 @@
         {
           "table": "skill",
           "key": "C01_SR_007S2",
-          "fingerprint": "d28065cb4c410537717da6e174a070baf41e31fd166670be5e40b48a15ed8961"
+          "fingerprint": "225df7ba4b6d380b6b231e5bf2b249344c0409fee03dc46b658a5b89b6c2048e"
         }
       ]
     },
@@ -236,7 +242,7 @@
         {
           "table": "skill",
           "key": "C01_SR_009S2",
-          "fingerprint": "40085cafffe589e9796398fa9c08b4acc9e45d8edda8a8e77ab9599d0c558153"
+          "fingerprint": "c52c4ad10437280818747da0345a03a94c024377d073198113918dd6d99477c8"
         }
       ]
     },
@@ -416,7 +422,7 @@
         {
           "table": "skill",
           "key": "C01_SSR_011S2",
-          "fingerprint": "414e06dc00d62a8033b47eefef53a40cbbb97c1a07d0483bab65c45503168c8b"
+          "fingerprint": "cf88518f68fc6f7eb8f74b3517b7cd39aeff05429a86ea951abfabd128cb86ca"
         }
       ]
     },
@@ -441,12 +447,12 @@
       ]
     },
     "T_Skill_Description_C01_SSR_012S3": {
-      "text": "受到攻击后，若成员处于弱化状态时，则解除全体成员各 1 个弱化状态后，自身附加[增息:Rage:StatusFun]( 2 回合)。3 回合只会发生 1 次",
+      "text": "受到攻击后，解除全体成员各1个弱化状态，自身附加[增息:Rage:StatusFun]（2回合）。每3回合最多触发1次。",
       "guards": [
         {
           "table": "skill",
           "key": "C01_SSR_012S3",
-          "fingerprint": "962d5ba7387abe975ae0e96a2174e09a6f1e15b3195f7e0482b166bebb0d1126"
+          "fingerprint": "e8a74b3dd90e9c4992b0d82a161070bf7664b553f73e8d210c7fd6c6093f386c"
         }
       ]
     },
@@ -526,7 +532,7 @@
         {
           "table": "skill",
           "key": "C01_SSR_015S2",
-          "fingerprint": "20567fa649c16c29c3ac99766bf5a2047a55c99efe81a32067b9a6a58a029f75"
+          "fingerprint": "30ced6511c0382f1763bb3493f267c1604ba2ad0b201c5f0aa142d3ede3dbd25"
         }
       ]
     },
@@ -556,12 +562,7 @@
         {
           "table": "skill",
           "key": "C02_R_009S2",
-          "fingerprint": "b134114e30dc7798e2e7899ac67d3279a72f2fa6e6762c64989f0bfebecc6bba"
-        },
-        {
-          "table": "skill",
-          "key": "Q_R_005S2",
-          "fingerprint": "91650ce8053d970bfc89eab4f3056fdf08aef7b228ab79c42ebb9ac9dad86c95"
+          "fingerprint": "e74622737a0923b13c05b70e79dcc1a2c8a16bb5b28f1c0cf3490d93149f0e9a"
         }
       ]
     },
@@ -596,7 +597,7 @@
         {
           "table": "skill",
           "key": "C02_R_109S2",
-          "fingerprint": "1ee3721cc95f6169d3563f6a26cab1b68313d3c414f1b3721cc9265b36c42322"
+          "fingerprint": "69ce32bcc22bd7846f2329dd51661b7cbe4c2d9feda15a5a4912b7d546ba9cd8"
         }
       ]
     },
@@ -616,7 +617,7 @@
         {
           "table": "skill",
           "key": "C02_R_110S2",
-          "fingerprint": "ebdf1f2408191567eb2805a38a4441515f0629dd415f736e2f2eb1e322ec1d9a"
+          "fingerprint": "106a6720c83bd8739b503a88c52c4bda9e9bb5b0ad8fbc3e7a944d549e1d525b"
         }
       ]
     },
@@ -686,7 +687,7 @@
         {
           "table": "skill",
           "key": "C02_SR_006S2",
-          "fingerprint": "6feccfd9a4f05b236aec68ba001da27c05d19e20ea309ece8785f9df5c0daa75"
+          "fingerprint": "d2a4da227fb1c3916bfe7b2f971fecf5f89095f2fdef0fe2076aaff684af815f"
         }
       ]
     },
@@ -716,7 +717,7 @@
         {
           "table": "skill",
           "key": "C02_SR_007S3",
-          "fingerprint": "8c750499e5f58e748460738c5692eb2aeb6c7ae6f1e9f9f98e37b890ed143cec"
+          "fingerprint": "796cf8512be3e332ba88148617141df054c5f3fe6ab4e217b1d8f7f3c683470a"
         }
       ]
     },
@@ -751,12 +752,12 @@
       ]
     },
     "T_Skill_Description_C02_SR_009S3": {
-      "text": "发生暴击时，自身行动值提升 20%",
+      "text": "攻击造成暴击时，自身行动值提升30%。",
       "guards": [
         {
           "table": "skill",
           "key": "C02_SR_009S3",
-          "fingerprint": "36ea092882f800cc005fd59b8227cdf9b7ab00e9f4f5c30344c190caea49a19b"
+          "fingerprint": "18dd278c710bd6169d447fbc6496c9a440213a7c930261080994706e0ecb9a53"
         }
       ]
     },
@@ -786,12 +787,12 @@
         {
           "table": "skill",
           "key": "C02_SR_011S2",
-          "fingerprint": "f93bca63c00a796eb9db94a30456b41fddae5fab96d248f91ff29832b9ba2a45"
+          "fingerprint": "20ca8b0c6a4090b76aa7fc290cf84a5e5c89b5b85352c99ce4533b8461841bfe"
         },
         {
           "table": "skill",
           "key": "C01_R_110S2",
-          "fingerprint": "fea8c6a35e74f41504e730b4a5e33fa814933ba50ae496193156511e3da32385"
+          "fingerprint": "0102a0df51df2d1ce6ca3a5f2936facd49b483d8ae99e18d06ade9026db74b92"
         }
       ]
     },
@@ -831,7 +832,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_005S2",
-          "fingerprint": "16cacf59f7f8d9c3c90ade46c043bfbc58229e89f2950e562d030c751405a0a3"
+          "fingerprint": "c764d3d9398783e7c21861efb66087e8f8c7320a2f017ae3cebcbf82ced33f87"
         }
       ]
     },
@@ -851,7 +852,12 @@
         {
           "table": "skill",
           "key": "C02_SSR_008S2",
-          "fingerprint": "44dc9b21686b8801bc308ac5aa88bbee1435cc35fb55880e3cce693e66b755b5"
+          "fingerprint": "c47418ac97dd832cda8b7f2caab8d11b1e84c9cd62ae7a558a6019653dcb8c63"
+        },
+        {
+          "table": "skill",
+          "key": "C01_R_115S2",
+          "fingerprint": "d6a0009f37a9db7ca6ea712b2296009d62faacc2f4372b886a5b9f3d8ec80416"
         }
       ]
     },
@@ -871,7 +877,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_009S2",
-          "fingerprint": "457db67f7e88a4376763371124bf246f982e827b03ae3908249bf9da9f3e4c56"
+          "fingerprint": "b286ee851abd6013f5172b3cba0269a28e4bb82f069267b39e2dfc0ba44e1ee4"
         }
       ]
     },
@@ -911,7 +917,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_011S1",
-          "fingerprint": "c94f298677e7cf2bc65433394c7fd7bce8d0feadee956192f83666a67bb389d9"
+          "fingerprint": "1bb4980e214cbdda45bbb815bc996fa3d0925bf5c85e23d7090a4e474980ffb6"
         }
       ]
     },
@@ -921,7 +927,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_011S2",
-          "fingerprint": "e7444fd0c5a0668fe5e5691af4f51b51746f613a959c6ff0c093095bf7309130"
+          "fingerprint": "8250c074b4ca59e32e59ed36b6eb38abf0fca2ce2c453b1561f3966983a512b4"
         }
       ]
     },
@@ -1001,7 +1007,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_014S1",
-          "fingerprint": "9e22cd7f1623719ca41da53959214a794baacf1213f36c943d1c14284f3a1ac7"
+          "fingerprint": "271e455860305b1e2fadf09eec3748dbdc3d4d9fa1d6390d43695497668039a9"
         }
       ]
     },
@@ -1011,7 +1017,7 @@
         {
           "table": "skill",
           "key": "C02_SSR_014S2",
-          "fingerprint": "3c0f6631de11f81fc36a6a0481bbb963ca00f339b65960992b52a24399aa1e15"
+          "fingerprint": "c9e78e01236e5e4c428ee0782aea73fbe84dfcfaf5990e226af09e62c719c9f1"
         }
       ]
     },
@@ -1131,7 +1137,7 @@
         {
           "table": "skill",
           "key": "C03_R_109S2",
-          "fingerprint": "b2bd2e5884c1c0e03505fc834a2a45194a6f81f6f8f03ac6b657cf28233c62f5"
+          "fingerprint": "796ee5dacbf1b965274e634bbf570fbd27852abcedf5fc41e771a3f1a3eacc1d"
         }
       ]
     },
@@ -1141,7 +1147,7 @@
         {
           "table": "skill",
           "key": "C03_R_110S2",
-          "fingerprint": "61eca7a58c303117d2c90e62fd2bdfac61ecf3be33a0a8e5a092fcbcf0807a1c"
+          "fingerprint": "cb9ee6ab66bd592202aadcaf6e1374c3a8972d750a516761bf50df8cfde81b12"
         }
       ]
     },
@@ -1231,7 +1237,7 @@
         {
           "table": "skill",
           "key": "C03_SR_007S2",
-          "fingerprint": "189437b1343cd8391a8440d03026c6473b0f240068b0bdbe0fc11b94409a372b"
+          "fingerprint": "80452341a8b56bea67f156ed30dfdcc9c128eb3dd41b204c3faa454688658656"
         }
       ]
     },
@@ -1241,7 +1247,7 @@
         {
           "table": "skill",
           "key": "C03_SR_007S3",
-          "fingerprint": "441fd94d2c7d73b79f8b5b26591084c199815797e44c57c5bbbde0ef485af5b5"
+          "fingerprint": "8103997c40ee9711a1590b4a39f360042ecfb4b45b3333491b83dff407cad272"
         }
       ]
     },
@@ -1251,17 +1257,17 @@
         {
           "table": "skill",
           "key": "C03_SR_008S2",
-          "fingerprint": "7d1758a516eb5006a5b370374e010487d101d5525cbcdb4f07faec4d1f5b917a"
+          "fingerprint": "cd3246826822cfe5e2b1bbc54a68e81a0a5db98f3aaea4e9a524748f3642ec8b"
         }
       ]
     },
     "T_Skill_Description_C03_SR_008S3": {
-      "text": "自身回合施展「战技」时，使自身除外攻击最高的成员行动值提升 30%。每 3 回合只会发生 1 次",
+      "text": "自身回合施展「战技」时，使自身除外攻击最高的成员行动值提升 30%。每 2 回合只会发生 1 次",
       "guards": [
         {
           "table": "skill",
           "key": "C03_SR_008S3",
-          "fingerprint": "1a9d5586e859b63005dbfb3b775f382c7bb69c2b283cbe0539a7bc724b84ffa7"
+          "fingerprint": "0278c30b9f88852fd874c5f3d158e2e6c220ee9f95fc5a0f144fdc5129ea86f8"
         }
       ]
     },
@@ -1271,7 +1277,7 @@
         {
           "table": "skill",
           "key": "C03_SR_009S1",
-          "fingerprint": "23e6b380bb68b0fd490acd4584eaf33ecbfbc8afb0de1679bca2c4f090fe9184"
+          "fingerprint": "101481cd22753fb9a19a3fe1e405c7c9726e1d006f571134cdbe6bddd10af5fa"
         }
       ]
     },
@@ -1301,7 +1307,7 @@
         {
           "table": "skill",
           "key": "C03_SR_010S2",
-          "fingerprint": "f72cd7a2b00fa56f41b05f0bc1f0cca404fad2de6ebe70b19804bd0a407b6c28"
+          "fingerprint": "f344c48a6d06e6e97f794c0c3f295d03b498bab12bdf24d58134c57d2740833a"
         }
       ]
     },
@@ -1351,7 +1357,7 @@
         {
           "table": "skill",
           "key": "C03_SSR_003S1",
-          "fingerprint": "3a85366943083a3c6e6351d2703c315be5991ef169b1719efbfab91def934ba2"
+          "fingerprint": "63a14f3a12a786452deebb09983cfaa04b23bc13b4843d08e417c991e80bf348"
         }
       ]
     },
@@ -1361,7 +1367,7 @@
         {
           "table": "skill",
           "key": "C03_SSR_003S2",
-          "fingerprint": "229956cd69784e7a1fa7410a1eca4c3f7a6d6290d799377c52d0a9cb0fee92b8"
+          "fingerprint": "ac9788ea3e53aba3cc9fe143c22f28d735aa91de36ece8e6df0970578c2e243d"
         }
       ]
     },
@@ -1406,12 +1412,12 @@
       ]
     },
     "T_Skill_Description_C03_SSR_008S2": {
-      "text": "死亡的全体成员以 10% 生命復活，目标存活时，则改为解除 2 个弱化状态后，附加[苏生:Revive:StatusFun]( 2 回合)。全体成员附加[攻击提升:AddAttack:StatusFun]( 2 回合)",
+      "text": "死亡的全体成员以 8% 生命復活，目标存活时，则改为解除 2 个弱化状态后，附加[苏生:Revive:StatusFun]( 2 回合)。全体成员附加[攻击提升:AddAttack:StatusFun]( 2 回合)",
       "guards": [
         {
           "table": "skill",
           "key": "C03_SSR_008S2",
-          "fingerprint": "5eddf5759813b28d1c442d4434a1fbecf8d118fb110593cab4457dd57e3e9a52"
+          "fingerprint": "f1e9c0b114013a20271c01a49250d9d4e221c016b9e72b1f1f50799538e2abf4"
         }
       ]
     },
@@ -1471,7 +1477,7 @@
         {
           "table": "skill",
           "key": "C03_SSR_010S2",
-          "fingerprint": "09d7e06a60caa82409e57e537fa1890f696a6009a7933a3e403a6e75fe6f208d"
+          "fingerprint": "e9e773dd67879b5bfd39057ad0c04663fdc08c228da44d7976c7f8359581ce7c"
         }
       ]
     },
@@ -1581,7 +1587,7 @@
         {
           "table": "skill",
           "key": "C03_SSR_014S2",
-          "fingerprint": "67ccbaa0d4b320f91d7b7530050367662a28186a0cd5988a0c634062b024af90"
+          "fingerprint": "2186de8217b45da9fca58bfa176cd5f03aefada61787d68a53bfccf939ce1217"
         }
       ]
     },
@@ -1611,7 +1617,7 @@
         {
           "table": "skill",
           "key": "C03_SSR_015S2",
-          "fingerprint": "fb9b86826128dae0d09d5cf3a818a88c3cf378f3bd98ac480da0796ed5b5928d"
+          "fingerprint": "734e6016a5619c45913fad9237bde184fbeeba9d50350a2dd06a5f551a78eac7"
         }
       ]
     },
@@ -1681,7 +1687,7 @@
         {
           "table": "skill",
           "key": "C04_R_109S2",
-          "fingerprint": "f950f3a2c0e983c8ee7e43fa03299d975e3696ac2f16ae27b2ced143f1a8c81e"
+          "fingerprint": "33f2f9af95480215108195f7ab2b95af8d06d2a2a2d9c8b3cceeab493a05d79f"
         }
       ]
     },
@@ -1691,7 +1697,7 @@
         {
           "table": "skill",
           "key": "C04_R_109S3",
-          "fingerprint": "01679a1d97084aca36c1b2c35a82dde7d7e34f09f5b0a271e0592fd7c98d1225"
+          "fingerprint": "77e2083bc73e1f4aa8c02f07ec6ff1fdd1c38607aa512ec10950339f060acac4"
         }
       ]
     },
@@ -1751,7 +1757,7 @@
         {
           "table": "skill",
           "key": "C04_SR_006S2",
-          "fingerprint": "b5852142be7756f804a1bfd3d2968157ab7d49a61460eefd72b418ae928c82ad"
+          "fingerprint": "b5bfd76430b5a573c547eb52767ac8fad38cb8bfb7abca18127fc500ee97b1bf"
         }
       ]
     },
@@ -1801,17 +1807,17 @@
         {
           "table": "skill",
           "key": "C04_SR_008S2",
-          "fingerprint": "57959ba9504e84de72c8761c16b7643eaa51bfc51cc542e0b5d958fbc846d4b2"
+          "fingerprint": "a477724efac83057fb9c9e724cc7048ce11ca9c579568033f92bc6bd0ccfd470"
         }
       ]
     },
     "T_Skill_Description_C04_SR_008S3": {
-      "text": "施展「终结技」时，自身附加[增息:Rage:StatusFun]( 2 回合)",
+      "text": "施展终结技时，自身附加[增息:Rage:StatusFun]（2回合），全体成员附加[护罩:Shield:StatusFun]（2回合）。",
       "guards": [
         {
           "table": "skill",
           "key": "C04_SR_008S3",
-          "fingerprint": "c5807f147b33a1656248b94193cb620be875544f222e61c8df5465b84691bfd9"
+          "fingerprint": "6e8e6baaca02b1ab598ed52d68b7fbe874a0abe82e9088313b68ab7daddfeced"
         }
       ]
     },
@@ -1821,7 +1827,7 @@
         {
           "table": "skill",
           "key": "C04_SR_009S2",
-          "fingerprint": "b1ed6feccf5ec2ba4bd7d9567c1061a97472f26ce461471b9d8e685e6f8d06c0"
+          "fingerprint": "5963297460016c4e98d2f6fa66f06307008912dc828e18c102c35d14ed6ef6f6"
         }
       ]
     },
@@ -1831,7 +1837,7 @@
         {
           "table": "skill",
           "key": "C04_SR_010S2",
-          "fingerprint": "f100992ce3b146651ea95a31a109b262f49a60b79957822346f6fa4d73d5290f"
+          "fingerprint": "1e2dad839bfcf775d86336ebff0908c1c1fee142a2e773763880fd98fc971d33"
         }
       ]
     },
@@ -1851,7 +1857,7 @@
         {
           "table": "skill",
           "key": "C04_SR_011S1",
-          "fingerprint": "f8110bf90cdc2a57c465e866714983b87d0bbdfe9d810201f26d78ed2d6a0e91"
+          "fingerprint": "215b2cb8f19d6b04d04fa13c0b816c3ef3048ff0b750f3656717d979229f29e0"
         }
       ]
     },
@@ -1906,12 +1912,12 @@
       ]
     },
     "T_Skill_Description_C04_SSR_008S1": {
-      "text": "攻击敌人并以 50% 机率造成[封势:CannotBuff:StatusFun]( 1 回合)",
+      "text": "攻击敌人，以50%概率造成[封势:CannotBuff:StatusFun]，以75%概率造成[防御下降:ReduceDef:StatusFun]，各持续1回合。",
       "guards": [
         {
           "table": "skill",
           "key": "C04_SSR_008S1",
-          "fingerprint": "ebd604ef7bcd5264fe11818099fc12d248a4d8829bb4a114ff4d8a352379081d"
+          "fingerprint": "7128113951a5055bd079dc874f12e9a274010cdb9ad17ec2c68be25c4f2f0695"
         }
       ]
     },
@@ -1921,17 +1927,17 @@
         {
           "table": "skill",
           "key": "C04_SSR_008S2",
-          "fingerprint": "d9b7cee4195cee9f0af6f6459f9d3b669ee8293dcbb0a5845b2220e4edef9d10"
+          "fingerprint": "f8f38bedbd8bc4a28b4a58fc7183b000614ac97f5653929ac3bdc890fb43a5ab"
         }
       ]
     },
     "T_Skill_Description_C04_SSR_008S3": {
-      "text": "自身回合施展「战技」时，造成 2 个[血绽:Bleed:StatusFun]( 2 回合)，自身行动值提升 30%。每 4 回合只会发生 1 次",
+      "text": "自身回合施展「战技」时，造成 2 个[血绽:Bleed:StatusFun]( 2 回合)，自身行动值提升 30%。每 3 回合只会发生 1 次",
       "guards": [
         {
           "table": "skill",
           "key": "C04_SSR_008S3",
-          "fingerprint": "9a33f51c4ae5d534c56c5b1e7569db8c60a1cdd24cb179e7b271e946110f8f4f"
+          "fingerprint": "8bb72575daee6f70fa751fca15c6f7310586eaa984a207b9d99678005903af9a"
         }
       ]
     },
@@ -2041,7 +2047,7 @@
         {
           "table": "skill",
           "key": "C04_SSR_013S3",
-          "fingerprint": "481aa14a1a03fec2acac0e0e3feaedf963521b994d9fb58d87ab66779f0383c1"
+          "fingerprint": "930f6c2f1dfbb6fb94faee45c5e6b296c56570feb2ea1a7d70765f9d21101444"
         }
       ]
     },
@@ -2081,7 +2087,7 @@
         {
           "table": "skill",
           "key": "C04_SSR_015S2",
-          "fingerprint": "537a01a2938e7be813090784704f0fce2871584f9857f95e2e0b0c1790f72589"
+          "fingerprint": "8ff1a1901c2aea7017c3bf665ff5fdb394ecfe10a8c3a01a8f82cdb78b469e8a"
         }
       ]
     },
@@ -2416,7 +2422,7 @@
         {
           "table": "skill",
           "key": "C04_SSR_009S1",
-          "fingerprint": "5463a400470e7efbfe4c923c71219849f1b6ac4e12b775f00951a0414b137a35"
+          "fingerprint": "41d10c8f8ff0bd5219ad3ea78b9d29b97093477f56ad0023bdc5f9931e2a7e61"
         }
       ]
     },
@@ -2426,7 +2432,7 @@
         {
           "table": "skill",
           "key": "C04_SSR_009S2",
-          "fingerprint": "aea85d801abd22783c8f3bcb822a4fb87130d94fda1f9f71248f7518b1f66e13"
+          "fingerprint": "21b09f0cc80a517c84d3e7648367f46afe3d148804085b40f49bc3c813a808ba"
         }
       ]
     },
@@ -2437,6 +2443,46 @@
           "table": "skill",
           "key": "C04_SSR_009S3",
           "fingerprint": "d6d9d6dedc2557964ef67c4926e30912a1a1f7209f3f91adc7b1440a9a822c25"
+        }
+      ]
+    },
+    "T_Skill_Description_C01_SSR_012S1": {
+      "text": "攻击敌人并以 75% 机率造成[嘲弄:Taunt:StatusFun]( 1 回合)，自身附加[护罩:Shield:StatusFun]( 1 回合)",
+      "guards": [
+        {
+          "table": "skill",
+          "key": "C01_SSR_012S1",
+          "fingerprint": "aef827a717ea2faf5b446bb55a309d46042e8e43e33d519c9008a936c44482a5"
+        },
+        {
+          "table": "skill",
+          "key": "C01_R_006S1",
+          "fingerprint": "662f20594d50ae186e37dc68c9b6bd526c5cc803d40dcc9eb805f71da6fa534f"
+        }
+      ]
+    },
+    "T_Skill_Description_C02_SSR_023S1": {
+      "text": "攻击敌人，以75%概率造成[攻击下降:ReduceAttack:StatusFun]（1回合），自身附加[护罩:Shield:StatusFun]（1回合）。",
+      "guards": [
+        {
+          "table": "skill",
+          "key": "C02_SSR_023S1",
+          "fingerprint": "28693d4302266d08ac9807d2525bd084289389543faa73fe3bc7f784e2b0040b"
+        },
+        {
+          "table": "skill",
+          "key": "C02_SR_007S1",
+          "fingerprint": "eb63f3bb33b9e976e551c140c562490f0ae907022fab369ac073870079d26a7e"
+        }
+      ]
+    },
+    "T_Skill_Description_C04_SR_010S1": {
+      "text": "攻击敌人，以75%概率造成[血绽:Bleed:StatusFun]（2回合），恢复生命比例最低的成员的生命，恢复量为自身生命上限的6%。",
+      "guards": [
+        {
+          "table": "skill",
+          "key": "C04_SR_010S1",
+          "fingerprint": "f663618eaa6f7ed693d4d62978d142b1093353d5e29ab779075def50512bc5f6"
         }
       ]
     }

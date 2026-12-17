@@ -58,8 +58,8 @@ for(const name of ['旭 / 琉斗','塞恩 / 夏暮','渡司 / 稻彦','玄泽 / 
 node('#rarity').onchange({target:{value:'R'}});
 assert.equal(ui.state.showR,true,'choosing R automatically enables the visibility switch');
 assert.equal(node('#show-r').checked,true);
-assert.equal(ui.visibleCatalogCards().length,288);
-assert.match(node('#count').textContent,/128/);
+assert.equal(ui.visibleCatalogCards().length,304);
+assert.match(node('#count').textContent,/144/);
 ui.state.pair='琉斗';ui.renderCards();
 assert.match(node('#count').textContent,/16/);
 node('#show-r').onchange({target:{checked:false}});
@@ -70,9 +70,9 @@ assert.equal(ui.state.showR,false);
 assert.equal(ui.state.pair,'');
 for(const card of data.cards.filter(c=>c.rarity==='R')){
  const native=client.cards.find(c=>c.id===card.id);
- assert.equal(card.characters.length,1);
+ assert.equal(card.characters.length,card.id.startsWith('Q_R_')?2:1);
  assert.deepEqual(card.skills.map(s=>s.id),native.skills);
  for(const row of card.stats){const expected=T.baseStats(native,Number(row.level),0);for(const key of ['HP','Attack','Defence','Speed'])assert.equal(row[key],expected[key],card.id+' '+row.level+' '+key);}
  assert.equal(card.imprint.length,native.imprint.length);
 }
-console.log('通过：R卡默认隐藏、开关与稀有度联动、SSR/SR/R选项、单人与CP筛选、128张R卡的技能/成长/原生面板。');
+console.log('通过：R卡默认隐藏、开关与稀有度联动、SSR/SR/R选项、单人与CP筛选、144张R卡的技能/成长/原生面板。');

@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {T,data}=require('./load_simulation.cjs'),C=global.GLConfig;
-const durationCard=data.catalog==='catalog_015795'?'C01_SR_008':'C01_SR_010';
+const durationCard=['catalog_015795','catalog_016108'].includes(data.catalog)?'C01_SR_008':'C01_SR_010';
 let checks=0;
 function test(name,fn){fn();checks++;console.log('通过：'+name);}
 function setup(ids=['C03_SSR_014'],imprint=3,target='dummy'){
@@ -15,8 +15,8 @@ function put(sim,source,target,id,remaining,value=0){sim.addStatus(source,target
 // Native ProcessSkillHit calls ProcessEvent for NoHit, then broadcasts
 // AnyOneAfterSkillHit for each direct target (0x22FF290 / 0x230EC10).
 test('全部NoHit主动技能逐目标保持事件顺序与零伤害条件',()=>{
- const ids=Object.values(data.skills).filter(s=>s.raw.SkillType!=='Passive'&&!C.isDamageHit(s)&&/^C\d\d_(?:SSR|SR|R)_\d+S\d$/.test(s.id));
- assert.equal(ids.length,data.catalog==='catalog_015795'?78:52);
+ const ids=Object.values(data.skills).filter(s=>s.raw.SkillType!=='Passive'&&!C.isDamageHit(s)&&/^(?:C\d\d_(?:SSR|SR|R)|Q_R)_\d+S\d$/.test(s.id));
+ assert.equal(ids.length,data.catalog==='catalog_016108'?83:['catalog_015795','catalog_016108'].includes(data.catalog)?78:52);
  let targets=0;
  for(const skill of ids){
   const cardID=skill.id.replace(/S\d+$/,''),team=[cardID,...['C02_R_002','C02_SSR_011','C04_SSR_007'].filter(id=>id!==cardID)],sim=setup(team),owner=sim.units[0];
@@ -62,7 +62,7 @@ test('两项真实缩短强化技能保留静态无限与禁止改回合的状�
 
 test('全部真实持续回合修改配置可执行正负边界',()=>{
  const spec=[['C02_SSR_001S2','AddAllBuffRound','AddAttack',1],['C03_SSR_014S2','AddAllDeBuffRound','ReduceAttack',-2],['C04_SSR_011S3','AddAllDeBuffRound','ReduceAttack',1],[durationCard+'S2','AddAllDeBuffRound','ReduceAttack',-2],[durationCard+'S3','AddAllBuffRound','AddAttack',-1],['C02_R_101S3','AddAllBuffRound','AddAttack',1],['C02_R_102S2','AddAllBuffRound','AddAttack',-1]];
- if(data.catalog==='catalog_015795')spec.push(
+ if(['catalog_015795','catalog_016108'].includes(data.catalog))spec.push(
   ...['C01_SSR_022S2','C03_SSR_019S2','C04_SSR_019S2','C01_SR_013S2'].map(id=>[id,'AddAllBuffRound','AddAttack',-1]),
   ['C02_SSR_016S3','AddAllDeBuffRound','ReduceAttack',1],
   ...['C02_R_015S2','C03_R_011S2'].map(id=>[id,'AddAllDeBuffRound','ReduceAttack',-2]),
@@ -77,7 +77,7 @@ test('全部真实持续回合修改配置可执行正负边界',()=>{
 });
 
 test('空FID冷却通过零伤害事件在Before与After之间回写',()=>{
- const allyCooldownSkill=data.catalog==='catalog_015795'?'C01_SR_010S2':'C01_SR_008S2';
+ const allyCooldownSkill=['catalog_015795','catalog_016108'].includes(data.catalog)?'C01_SR_010S2':'C01_SR_008S2';
  for(const sid of ['C03_SSR_014S2','C04_SSR_015S2',allyCooldownSkill]){
   const sim=setup([sid.replace(/S2$/,''),'C01_SSR_001']),owner=sim.units[0],enemy=sim.alive(1)[0],f=functionOf(sid,'AddSkillCoolDown'),target=f.TargetCamp==='My'?owner:enemy,a=action(sim,sid,target),trace=[];
   assert.ok(!f.FID,sid+' 保留按实际技能ID回落的配置');

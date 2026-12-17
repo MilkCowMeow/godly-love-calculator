@@ -74,7 +74,7 @@ class MechanicsDocsTest(unittest.TestCase):
     def test_calculator_and_catalog_are_synchronized(self):
         cards = {card['id']: card for card in self.catalog['cards']}
         assets = extract(self.page, 'ASSETS')
-        self.assertEqual(len(self.data['cards']), 288)
+        self.assertEqual(len(self.data['cards']), 304)
         for card in self.data['cards']:
             other = cards[card['id']]
             self.assertEqual(card['characters'], other['characters'])
@@ -83,7 +83,7 @@ class MechanicsDocsTest(unittest.TestCase):
                 self.assertEqual(card['thumb'], other['calculatorThumb'])
             if card.get('thumb'):
                 self.assertIn(card['thumb'], assets)
-        self.assertEqual(sum(bool(c.get('thumb')) for c in self.data['cards'] if c['rarity'] == 'R'), 88)
+        self.assertEqual(sum(bool(c.get('thumb')) for c in self.data['cards'] if c['rarity'] == 'R'), 90)
 
 
 if __name__ == '__main__':

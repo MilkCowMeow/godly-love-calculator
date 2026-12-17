@@ -16,7 +16,7 @@ for(const floor of floors){
   assert.ok(unit.rules.every(r=>r.targets.length&&r.targets.every(t=>t)));
   assert.equal(unit.immunities.length,e.isBoss&&![11,12].includes(floor)?6:1);
   assert.ok(unit.immunities.some(x=>x.name==='晕眩'));
-  if(e.isBoss||floor===38&&data.catalog!=='catalog_015795'){assert.equal(unit.stack.rate,floor<=46?.05:.15);assert.equal(unit.stack.max,999);assert.equal(unit.stack.duration,-1);}else assert.equal(unit.stack,null);
+  if(e.isBoss||floor===38&&!['catalog_015795','catalog_016108'].includes(data.catalog)){assert.equal(unit.stack.rate,floor<=46?.05:.15);assert.equal(unit.stack.max,999);assert.equal(unit.stack.duration,-1);}else assert.equal(unit.stack,null);
   for(const sk of unit.skills){assert.ok(html.includes(sk.id));if(e.hiddenSkills.includes(sk.id))assert.equal(sk.kind,'隐藏辅助技');}
  }
  const off=details.build(data,trial,{includeMinion:false});assert.ok(off.enemies.filter(u=>!u.enemy.isBoss).every(u=>!u.active));assert.ok(off.enemies[0].active);

@@ -36,7 +36,7 @@ imprints=rows('roleimprint');ascends=rows('roleascend');skillrows={r['ID']:r for
 known_cards={card['id'] for card in data['cards']}
 incomplete=[]
 for identifier,raw in roles.items():
- if not re.fullmatch(r'C\d+_(?:SSR|SR|R)_\d+',identifier) or identifier in known_cards:continue
+ if not re.fullmatch(r'(?:C\d+_(?:SSR|SR|R)|Q_R)_\d+',identifier) or identifier in known_cards:continue
  declared=[x.split(':',1)[0] for x in raw['SkillIDs'].split('~') if x]
  if not raw['NAME'] and raw['VersionControl'] and declared and all(s not in skillrows for s in declared):
   incomplete.append({'id':identifier,'versionGate':raw['VersionControl'],'missingSkillIDs':declared})
@@ -59,7 +59,11 @@ for card in data['cards']:
  item=items.get(card['id'],{})
  name=tr(raw['NAME']) or tr(item.get('Name',''));previous_name=card.get('name') or '卡名缺失';name=name if name and not name.startswith(('T_','UI_')) else previous_name
  card.update(name=name,element=raw['Element'],job=raw['Job'],rarity={'3':'R','4':'SR','5':'SSR'}[raw['RarityLV']],raw=raw,itemRaw=item,configs=configs(raw),skills=slots,skillSlots=slots[:],hiddenSkills=[v.split(':')[0] for v in raw['SkillIDs'].split('~') if ':Hide' in v],levelStats=levels,imprint=stage(imprints,card['id']),ascend=stage(ascends,card['id']),ai=raw['AIs'].split('~') if raw['AIs'] else [])
- if card['rarity']=='R':card['availability']='current_base' if not raw['VersionControl'] and not item.get('VersionControl') and 'NormalR' in item.get('Tags','').split('~') else 'client_config'
+ if card['rarity']=='R':
+  base=not raw['VersionControl'] and not item.get('VersionControl') and 'NormalR' in item.get('Tags','').split('~')
+  card['availability']='current_base' if base else 'future_candidate' if card.get('sourcePrototype') else 'client_config'
+  if card['id'].startswith('Q_R_'):
+   card.update(status='节日羁绊',limited_kind='节日 R 卡',availability_evidence='客户端收录的节日羁绊，开放日期以活动公告为准。')
  if card['id']=='C02_SSR_006':card['availability']='current_announced'
  if card['id']=='C04_SSR_006':card['availability']='past_announced'
  assign_characters(card,raw['Represents'],data['profiles'])

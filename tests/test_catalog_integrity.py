@@ -36,7 +36,7 @@ class CatalogIntegrityTests(unittest.TestCase):
         return identifier in (row.get('ActivityID', '') + '~' + row.get('ActivityIDs', '')).split('~')
 
     def test_all_activity_relations_have_real_targets(self):
-        self.assertEqual(len(self.cards), 288)
+        self.assertEqual(len(self.cards), 304)
         self.assertEqual(len(self.events), 120)
         for event in self.events.values():
             with self.subTest(event=event['id']):
@@ -110,7 +110,7 @@ class CatalogIntegrityTests(unittest.TestCase):
         self.assertEqual(dict(source), self.data['drops'])
         direct = [row for event in self.events.values() for row in event['commodities']
                   if row.get('ItemID') and row.get('ItemCount') and not row.get('Drops')]
-        expected_direct = {'catalog_014774': 75, 'catalog_014866': 75, 'catalog_015084': 102, 'catalog_015480': 102, 'catalog_015795': 125}
+        expected_direct = {'catalog_014774': 75, 'catalog_014866': 75, 'catalog_015084': 102, 'catalog_015480': 102, 'catalog_015795': 125, 'catalog_016108': 125}
         self.assertIn(self.calculator['catalog'], expected_direct)
         self.assertEqual(len(direct), expected_direct[self.calculator['catalog']])
         paired = [row for event in self.events.values() for row in event['commodities']
@@ -130,6 +130,7 @@ class CatalogIntegrityTests(unittest.TestCase):
                                         [card['id'] for card in records])
         self.assertTrue({record['id'] for record in self.data['extraArt']}.isdisjoint(self.cards))
         expected_missing = {f'C03_SR_{number:03}' for number in range(6, 12)}
+        expected_missing.update(f'Q_R_{number:03}' for number in range(3, 17))
         expected_missing.update(card['id'] for card in self.native.values() if card.get('sourcePrototype'))
         self.assertTrue({card['id'] for card in self.cards.values() if not card.get('art')} <= expected_missing)
 

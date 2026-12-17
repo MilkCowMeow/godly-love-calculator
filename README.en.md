@@ -17,6 +17,8 @@
 
 Four additional battles in the original client cover Trial floors 37, 45 and 50. Conditional replays match 151 damage samples, 51 positive healing requests and 33 shield applications. Boss defeat now retires surviving non-Boss allies at the native phase, with early termination when the opening phase ends a wave. See the [validation record](evidence/native_batch_20261023.md).
 
+Reviewed on 2026-12-17 and synced to `catalog_016108`. Added the 《留年心间》 chronicle, the 《余温悸动》 pickup and seasonal R cards. The calculator now includes the new S14 encounter, three buffed SSR cards and a fix for self-inflicted action gauge reductions. See the [release record](evidence/client_update_016108.md).
+
 Updated on 2026-12-02 to `catalog_015795`. The catalog includes the new chronicle and season pass, their official schedules and artwork, and two new permanent SSR cards. The calculator adds Trial floors 51–55 and the current chronicle's final battle. See the [release record](evidence/client_update_015795.md).
 
 Reviewed on 2026-11-28. The catalog added the December 1 announcement, acquisition channels for the two upcoming SSR cards, and the 《意外之吻》 pickup. See the [announcement review](evidence/news_update_20261128.md).
@@ -37,7 +39,7 @@ The two pages link to each other through their top navigation. Calculations run 
 
 Card credits and portraits follow each card's native character configuration, preserving both solo cards and two-character cards. Rebuild the catalog with `python scripts/build_catalog.py`; the [attribution audit](evidence/card_character_attribution.md) records the mapping.
 
-The catalog contains 192 cards, including 88 R cards hidden by default. Enable **显示 R 卡** or choose R in the rarity selector to reveal them. The selectors support SSR/SR/R and both individual characters and couples.
+The catalog contains 304 cards including client presets, with 144 R cards hidden by default. Enable **显示 R 卡** or choose R in the rarity selector to reveal them. The selectors support SSR/SR/R and both individual characters and couples.
 
 Data synchronized on 23 October 2026 with `catalog_014866`. The update includes C04_SSR_004's version gate, C04_SSR_006's skill-description key and C02_R_004's gift-voice path. Configuration-matched historical Chinese descriptions are retained where the current locale removed them. Combat values, Trial rules and Chronicle rules remain unchanged. See the [update audit](evidence/client_update_014866.md).
 
@@ -98,11 +100,11 @@ Definitions stay in the current browser. Exported team plans include the custom 
 
 | Item | Status |
 |---|---|
-| 📦 Client resource catalog | `catalog_015480`, Android package `1.1.0.014986`. Historical battle records cite their original versions |
-| 🗓️ Data reviewed | `2026-11-28`, Simplified Chinese client data snapshot `2026-11-17` |
-| 🃏 Calculator dataset | 192 cards, 583 player skill references, 586 skill definitions, 97 statuses, 50 Trial floors |
+| 📦 Client resource catalog | `catalog_016108`, Android package `1.2.0.015734`. Historical battle records cite their original versions |
+| 🗓️ Data reviewed | `2026-12-17`, Simplified Chinese client data snapshot `2026-12-15` |
+| 🃏 Calculator dataset | 304 cards, 923 player skill references, 929 skill definitions, 102 statuses, 55 Trial floors |
 | 🧩 Unit checks | Scalar damage, configuration parsing, statuses, scheduling, complex effects, and AI |
-| 🔁 Continuous simulations | 300 cross-floor battles plus damage-total conservation checks |
+| 🔁 Continuous simulations | 330 cross-floor battles plus damage-total conservation checks |
 | 🖥️ Interface checks | Desktop, 390px mobile, cross-page navigation, and worker-based calculation |
 | 🎞️ Community video review | Key frames and old/new client configurations checked; [review notes in Chinese](evidence/community_video_review.md) |
 | 🎮 Native client comparison | Four additional original-client battles in MuMu using a local data service: Trial floors 37, 45 and 50, [151 damage samples, 51 positive healing requests and 33 shield applications checked](evidence/native_batch_20261023.md); the earlier 15-hit/stat audit remains in the [initial record](evidence/native_client_comparison.md) |
@@ -129,7 +131,7 @@ python scripts/run_tests.py
 
 The builder retains embedded data, images, and fonts from the published HTML and combines the modules in `src/calculator/`. Maintain the font resources when expanding their character coverage.
 
-The mechanics text lives in `src/calculator/mechanics.html`. Its claim-by-claim evidence index, [`evidence/mechanics_claims.json`](evidence/mechanics_claims.json), stays in the repository. Checks cover evidence anchors, formula compilation, numerical examples, and synchronization of card credits and images. Both tools contain 192 cards; usable images are synchronized for all 88 R cards.
+The mechanics text lives in `src/calculator/mechanics.html`. Its claim-by-claim evidence index, [`evidence/mechanics_claims.json`](evidence/mechanics_claims.json), stays in the repository. Checks cover evidence anchors, formula compilation, numerical examples, and synchronization of card credits and images. Both tools contain 304 cards and share the available art for 90 R cards.
 
 Run `python scripts/verify_release.py` before publishing. With local client sources, add `--tables <tables> --locale <locale>` for independent source comparisons. The release checks validate every level row, catalog panels, readable descriptions, glossary and progression, event ownership, commodity rewards and prices, all detail renderers, embedded fonts, and source parity in both the published HTML and its simulation worker. A failed check exits with a nonzero status.
 

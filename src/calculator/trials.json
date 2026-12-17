@@ -1,15 +1,15 @@
 {
   "version": "1.0.1.014517",
   "sourceHashes": {
-    "scene.txt": "90c1a4beb3f3d0c115d9d300d5de454a2b80a9c9805a20c869a337f67ef851a7",
+    "scene.txt": "c0858785ede5698aea60c1b34e9ef84a59ae63f9334328b580bb3ccf7e5e43ee",
     "chapter.txt": "4b9d4f5e29f14b8e6ad76e5c91883ecf2dbf99e302a3e0160428b365046f3c46",
-    "role.txt": "8f4434584af3111cca664f4a7470e21e12bccf4de38292fc4935e12608ed64b4",
+    "role.txt": "6ae098fb94616a0cc1e459d9a9745dce45e828abb0021f8db393b43bb36a5324",
     "roleproperty.txt": "966947eb841443781318d7d8b77c89a07cf667dbb08a35e99888a22361987a17",
-    "skill.txt": "26bce6ae8b532f90cbbb562d4bfd26e83677d7d05ed9a24d8fc425d271eb3096",
+    "skill.txt": "cbf0d9633da31ad8cad84fa4578ee69a8463ab6a9fa02c5d656a14269f198517",
     "status.txt": "9293d97dba77f49f3b36dab736ac23cfa71dbc1c6f1e51a89b0fa6b21c41adff",
     "aiaction.txt": "dab43d9ce937de465e522372fd72ea68d3d00edf105542e9c0586615ade48566",
-    "locale/CHT": "fd6db1ee1085018f805c512cb2c93557a85ed3c616b36f5a5c532f27ab69f5ec",
-    "locale/CHS": "9cffb2911a61e7d7f5b3902f2e4228062d0b6b56d3c89f315b1fd2eb08ffd344"
+    "locale/CHT": "c047db92dea6ae8d42b3c17aa806007ce15e92717d5253b1efca602897acf13b",
+    "locale/CHS": "1fcd75aab9fcb674cb607bc3ade174a0ac0b92ee425e888a5284030adaf970e1"
   },
   "trials": {
     "1": {
@@ -304,7 +304,7 @@
           "raw": {
             "ID": "C02_R_002S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
             "EndEffect": "",
@@ -689,7 +689,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "2": {
       "version": "1.0.1.014517",
@@ -1417,7 +1417,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "3": {
       "version": "1.0.1.014517",
@@ -2082,7 +2082,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "4": {
       "version": "1.0.1.014517",
@@ -2376,7 +2376,7 @@
           "raw": {
             "ID": "C03_R_102S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
             "EndEffect": "",
@@ -2805,7 +2805,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "5": {
       "version": "1.0.1.014517",
@@ -3447,7 +3447,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "6": {
       "version": "1.0.1.014517",
@@ -4161,7 +4161,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "7": {
       "version": "1.0.1.014517",
@@ -4451,11 +4451,11 @@
         "C01_R_006S1": {
           "id": "C01_R_006S1",
           "name": "战技",
-          "description": "攻击敌人并以 75% 机率造成[嘲弄:Taunt:StatusFun]( 1 回合)，自身附加[护罩:Shield:StatusFun]( 1 回合)",
+          "description": "T_Skill_Description_C01_SSR_012S1",
           "raw": {
             "ID": "C01_R_006S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_R_006S1",
+            "Description": "T_Skill_Description_C01_SSR_012S1",
             "Icon": "Icon/Skill[Skill_Buff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
             "EndEffect": "",
@@ -5009,7 +5009,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "8": {
       "version": "1.0.1.014517",
@@ -5746,7 +5746,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "9": {
       "version": "1.0.1.014517",
@@ -6040,7 +6040,7 @@
           "raw": {
             "ID": "C02_R_006S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
             "EndEffect": "",
@@ -6593,7 +6593,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "10": {
       "version": "1.0.1.014517",
@@ -6887,7 +6887,7 @@
           "raw": {
             "ID": "C02_R_106S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C02_SR_007S1",
+            "Description": "T_Skill_Description_C04_SR_002S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Earth_",
             "EndEffect": "",
@@ -7299,7 +7299,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "11": {
       "version": "1.0.1.014517",
@@ -8086,7 +8086,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "12": {
       "version": "1.0.1.014517",
@@ -8799,7 +8799,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "13": {
       "version": "1.0.1.014517",
@@ -9440,7 +9440,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "14": {
       "version": "1.0.1.014517",
@@ -10184,7 +10184,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "15": {
       "version": "1.0.1.014517",
@@ -10887,7 +10887,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "16": {
       "version": "1.0.1.014517",
@@ -11684,7 +11684,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "17": {
       "version": "1.0.1.014517",
@@ -12444,7 +12444,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "18": {
       "version": "1.0.1.014517",
@@ -13165,7 +13165,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "19": {
       "version": "1.0.1.014517",
@@ -13459,7 +13459,7 @@
           "raw": {
             "ID": "C03_R_005S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C02_SR_007S1",
+            "Description": "T_Skill_Description_C04_SR_002S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Ice_",
             "EndEffect": "",
@@ -13905,7 +13905,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "20": {
       "version": "1.0.1.014517",
@@ -14199,7 +14199,7 @@
           "raw": {
             "ID": "C03_R_105S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Earth_",
             "EndEffect": "",
@@ -14690,7 +14690,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "21": {
       "version": "1.0.1.014517",
@@ -15527,7 +15527,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "22": {
       "version": "1.0.1.014517",
@@ -16598,7 +16598,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "23": {
       "version": "1.0.1.014517",
@@ -17312,7 +17312,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "24": {
       "version": "1.0.1.014517",
@@ -18596,7 +18596,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "25": {
       "version": "1.0.1.014517",
@@ -20028,7 +20028,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "26": {
       "version": "1.0.1.014517",
@@ -20810,7 +20810,7 @@
           "raw": {
             "ID": "C02_R_006S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
             "EndEffect": "",
@@ -21407,7 +21407,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "27": {
       "version": "1.0.1.014517",
@@ -22117,7 +22117,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "28": {
       "version": "1.0.1.014517",
@@ -22600,7 +22600,7 @@
           "raw": {
             "ID": "C03_R_101S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
             "EndEffect": "",
@@ -23394,7 +23394,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "29": {
       "version": "1.0.1.014517",
@@ -24102,7 +24102,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "30": {
       "version": "1.0.1.014517",
@@ -25222,7 +25222,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "31": {
       "version": "1.0.1.014517",
@@ -25997,7 +25997,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "32": {
       "version": "1.0.1.014517",
@@ -26885,7 +26885,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "33": {
       "version": "1.0.1.014517",
@@ -27668,7 +27668,7 @@
           "raw": {
             "ID": "C02_R_106S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C02_SR_007S1",
+            "Description": "T_Skill_Description_C04_SR_002S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Earth_",
             "EndEffect": "",
@@ -28290,7 +28290,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "34": {
       "version": "1.0.1.014517",
@@ -29161,7 +29161,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "35": {
       "version": "1.0.1.014517",
@@ -29944,7 +29944,7 @@
           "raw": {
             "ID": "C03_R_102S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
             "EndEffect": "",
@@ -30417,7 +30417,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "36": {
       "version": "1.0.1.014517",
@@ -31881,7 +31881,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "37": {
       "version": "1.0.1.014517",
@@ -32533,7 +32533,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "38": {
       "version": "1.0.1.014517",
@@ -33016,7 +33016,7 @@
           "raw": {
             "ID": "C04_SR_002S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C02_SR_007S1",
+            "Description": "T_Skill_Description_C04_SR_002S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Hero/C04_SR_002/Skill_Prefab/C04_SR_002_S1_Pre_",
             "EndEffect": "",
@@ -33912,7 +33912,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "39": {
       "version": "1.0.1.014517",
@@ -34206,7 +34206,7 @@
           "raw": {
             "ID": "C01_SR_003S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Hero/C01_SR_003/Skill_Prefab/C01_SR_003_Pre_",
             "EndEffect": "",
@@ -34687,7 +34687,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "40": {
       "version": "1.0.1.014517",
@@ -35418,7 +35418,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "41": {
       "version": "1.0.1.014517",
@@ -36296,7 +36296,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "42": {
       "version": "1.0.1.014517",
@@ -37092,7 +37092,7 @@
       "unresolvedSkillIDs": [
         "C04_SR_003S4"
       ],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "43": {
       "version": "1.0.1.014517",
@@ -38009,7 +38009,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "44": {
       "version": "1.0.1.014517",
@@ -38509,7 +38509,7 @@
             "TargetType": "",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "0.92",
+            "AttRate": "1.06",
             "Pow": "1",
             "CoolDown": "1",
             "IsInitCoolDown": "",
@@ -38579,7 +38579,7 @@
             "TargetType": "",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "1.44",
+            "AttRate": "1.8",
             "Pow": "1",
             "CoolDown": "4",
             "IsInitCoolDown": "",
@@ -38589,7 +38589,7 @@
             "SoulSkillDescription": "",
             "SoulSkillFunc": "",
             "DynamicField1": "Fun#{PenetrateRate:{Rate:0.3,Property:\"ValueOne\"}}",
-            "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.08,Property:\"MaxHP\"}}",
+            "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.11,Property:\"MaxHP\"}}",
             "DynamicField3": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
             "DynamicField4": "",
             "DynamicField5": "",
@@ -38623,11 +38623,11 @@
                 "FID": "Shield",
                 "StatusRound": 2,
                 "ValueConvert": {
-                  "Rate": 0.08,
+                  "Rate": 0.11,
                   "Property": "MaxHP"
                 }
               },
-              "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.08,Property:\"MaxHP\"}}",
+              "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.11,Property:\"MaxHP\"}}",
               "field": "DynamicField2"
             },
             {
@@ -39350,7 +39350,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "45": {
       "version": "1.0.1.014517",
@@ -40720,7 +40720,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "46": {
       "version": "1.0.1.014517",
@@ -41697,7 +41697,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "47": {
       "version": "1.0.1.014517",
@@ -42454,7 +42454,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "48": {
       "version": "1.0.1.014517",
@@ -42769,7 +42769,7 @@
             "TargetType": "",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "1",
+            "AttRate": "1.2",
             "Pow": "1",
             "CoolDown": "1",
             "IsInitCoolDown": "",
@@ -42779,7 +42779,7 @@
             "SoulSkillDescription": "",
             "SoulSkillFunc": "",
             "DynamicField1": "Fun#{Fun:\"AddStatus\",FID:\"DecreaseHitChance\",StatusRound:1}",
-            "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+            "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
             "DynamicField3": "",
             "DynamicField4": "",
             "DynamicField5": "",
@@ -42807,11 +42807,11 @@
               "key": "Fun",
               "value": {
                 "ConditionAttack": {
-                  "Rate": 0.0022,
+                  "Rate": 0.0031,
                   "Property": "LastHPRate"
                 }
               },
-              "raw": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+              "raw": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
               "field": "DynamicField2"
             }
           ]
@@ -42840,7 +42840,7 @@
             "TargetType": "",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "1.44",
+            "AttRate": "1.8",
             "Pow": "1",
             "CoolDown": "4",
             "IsInitCoolDown": "",
@@ -42850,7 +42850,7 @@
             "SoulSkillDescription": "",
             "SoulSkillFunc": "",
             "DynamicField1": "Fun#{Fun:\"AddAllBuffRound\",TargetCamp:\"My\",Target:\"Self\",Value:1}",
-            "DynamicField2": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
+            "DynamicField2": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0031,Property:\"LastHPRate\"}}",
             "DynamicField3": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"Self\",FID:\"AddAttack\",StatusRound:2}",
             "DynamicField4": "",
             "DynamicField5": "",
@@ -42880,11 +42880,11 @@
               "value": {
                 "ConditionAttack": {
                   "Who": "Source",
-                  "Rate": 0.0022,
+                  "Rate": 0.0031,
                   "Property": "LastHPRate"
                 }
               },
-              "raw": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
+              "raw": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0031,Property:\"LastHPRate\"}}",
               "field": "DynamicField2"
             },
             {
@@ -42903,7 +42903,7 @@
         },
         "C02_SSR_001S3": {
           "id": "C02_SSR_001S3",
-          "name": "T_Skill_NAME_C01_SSR_014S3",
+          "name": "全体攻击",
           "description": "",
           "raw": {
             "ID": "C02_SSR_001S3",
@@ -42925,7 +42925,7 @@
             "TargetType": "All",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "0.8",
+            "AttRate": "1.2",
             "Pow": "1",
             "CoolDown": "1",
             "IsInitCoolDown": "",
@@ -42935,7 +42935,7 @@
             "SoulSkillDescription": "",
             "SoulSkillFunc": "",
             "DynamicField1": "Fun#{Fun:\"AddStatus\",Target:\"All\",FID:\"DecreaseHitChance\",StatusRound:1}",
-            "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+            "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
             "DynamicField3": "",
             "DynamicField4": "",
             "DynamicField5": "",
@@ -42964,11 +42964,11 @@
               "key": "Fun",
               "value": {
                 "ConditionAttack": {
-                  "Rate": 0.0022,
+                  "Rate": 0.0031,
                   "Property": "LastHPRate"
                 }
               },
-              "raw": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+              "raw": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
               "field": "DynamicField2"
             }
           ]
@@ -43429,7 +43429,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "49": {
       "version": "1.0.1.014517",
@@ -44168,7 +44168,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "50": {
       "version": "1.0.1.014517",
@@ -44803,7 +44803,7 @@
         },
         "C04_SSR_002S3": {
           "id": "C04_SSR_002S3",
-          "name": "T_Skill_NAME_C01_SSR_014S3",
+          "name": "全体攻击",
           "description": "",
           "raw": {
             "ID": "C04_SSR_002S3",
@@ -45512,7 +45512,7 @@
       "unresolvedSkillIDs": [
         "C04_SR_003S4"
       ],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "51": {
       "version": "1.0.1.014517",
@@ -46535,7 +46535,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "52": {
       "version": "1.0.1.014517",
@@ -46848,7 +46848,7 @@
             "TargetType": "",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "0.35",
+            "AttRate": "0.63",
             "Pow": "1",
             "CoolDown": "1",
             "IsInitCoolDown": "",
@@ -46858,7 +46858,7 @@
             "SoulSkillDescription": "",
             "SoulSkillFunc": "",
             "DynamicField1": "Fun#{Fun:\"RemoveBuf\",Rate:0.75,Value:1}",
-            "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.11,Property:\"MaxHP\"},StatusRound:1}",
+            "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.18,Property:\"MaxHP\"},StatusRound:1}",
             "DynamicField3": "",
             "DynamicField4": "",
             "DynamicField5": "",
@@ -46890,12 +46890,12 @@
                 "Target": "LessHPRate",
                 "FID": "Shield",
                 "ValueConvert": {
-                  "Rate": 0.11,
+                  "Rate": 0.18,
                   "Property": "MaxHP"
                 },
                 "StatusRound": 1
               },
-              "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.11,Property:\"MaxHP\"},StatusRound:1}",
+              "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.18,Property:\"MaxHP\"},StatusRound:1}",
               "field": "DynamicField2"
             }
           ]
@@ -46924,9 +46924,9 @@
             "TargetType": "All",
             "TargetCamp": "",
             "NoSelf": "",
-            "AttRate": "0.86",
+            "AttRate": "1.28",
             "Pow": "1",
-            "CoolDown": "5",
+            "CoolDown": "4",
             "IsInitCoolDown": "",
             "Soul": "",
             "SkillSoulCost": "",
@@ -47615,7 +47615,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "53": {
       "version": "1.0.1.014517",
@@ -48462,7 +48462,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "54": {
       "version": "1.0.1.014517",
@@ -49286,7 +49286,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     },
     "55": {
       "version": "1.0.1.014517",
@@ -50174,7 +50174,7 @@
           "raw": {
             "ID": "C01_SR_003S1",
             "NAME": "T_Skill_NAME_C01_SSR_001S1",
-            "Description": "T_Skill_Description_C01_SSR_012S1",
+            "Description": "T_Skill_Description_C01_SR_003S1",
             "Icon": "Icon/Skill[Skill_Debuff]",
             "StartEffect": "Hero/C01_SR_003/Skill_Prefab/C01_SR_003_Pre_",
             "EndEffect": "",
@@ -50878,7 +50878,7 @@
         }
       },
       "unresolvedSkillIDs": [],
-      "catalog": "catalog_015795"
+      "catalog": "catalog_016108"
     }
   },
   "skills": {
@@ -51278,11 +51278,11 @@
     "C01_R_006S1": {
       "id": "C01_R_006S1",
       "name": "战技",
-      "description": "攻击敌人并以 75% 机率造成[嘲弄:Taunt:StatusFun]( 1 回合)，自身附加[护罩:Shield:StatusFun]( 1 回合)",
+      "description": "T_Skill_Description_C01_SSR_012S1",
       "raw": {
         "ID": "C01_R_006S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_R_006S1",
+        "Description": "T_Skill_Description_C01_SSR_012S1",
         "Icon": "Icon/Skill[Skill_Buff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
         "EndEffect": "",
@@ -52607,7 +52607,7 @@
       "raw": {
         "ID": "C01_SR_003S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Hero/C01_SR_003/Skill_Prefab/C01_SR_003_Pre_",
         "EndEffect": "",
@@ -53987,7 +53987,7 @@
       "raw": {
         "ID": "C02_R_002S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
         "EndEffect": "",
@@ -54402,7 +54402,7 @@
       "raw": {
         "ID": "C02_R_006S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
         "EndEffect": "",
@@ -55563,7 +55563,7 @@
       "raw": {
         "ID": "C02_R_106S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C02_SR_007S1",
+        "Description": "T_Skill_Description_C04_SR_002S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Earth_",
         "EndEffect": "",
@@ -56502,7 +56502,7 @@
         "TargetType": "",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "1",
+        "AttRate": "1.2",
         "Pow": "1",
         "CoolDown": "1",
         "IsInitCoolDown": "",
@@ -56512,7 +56512,7 @@
         "SoulSkillDescription": "",
         "SoulSkillFunc": "",
         "DynamicField1": "Fun#{Fun:\"AddStatus\",FID:\"DecreaseHitChance\",StatusRound:1}",
-        "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+        "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
         "DynamicField3": "",
         "DynamicField4": "",
         "DynamicField5": "",
@@ -56540,11 +56540,11 @@
           "key": "Fun",
           "value": {
             "ConditionAttack": {
-              "Rate": 0.0022,
+              "Rate": 0.0031,
               "Property": "LastHPRate"
             }
           },
-          "raw": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+          "raw": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
           "field": "DynamicField2"
         }
       ]
@@ -56573,7 +56573,7 @@
         "TargetType": "",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "1.44",
+        "AttRate": "1.8",
         "Pow": "1",
         "CoolDown": "4",
         "IsInitCoolDown": "",
@@ -56583,7 +56583,7 @@
         "SoulSkillDescription": "",
         "SoulSkillFunc": "",
         "DynamicField1": "Fun#{Fun:\"AddAllBuffRound\",TargetCamp:\"My\",Target:\"Self\",Value:1}",
-        "DynamicField2": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
+        "DynamicField2": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0031,Property:\"LastHPRate\"}}",
         "DynamicField3": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"Self\",FID:\"AddAttack\",StatusRound:2}",
         "DynamicField4": "",
         "DynamicField5": "",
@@ -56613,11 +56613,11 @@
           "value": {
             "ConditionAttack": {
               "Who": "Source",
-              "Rate": 0.0022,
+              "Rate": 0.0031,
               "Property": "LastHPRate"
             }
           },
-          "raw": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
+          "raw": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0031,Property:\"LastHPRate\"}}",
           "field": "DynamicField2"
         },
         {
@@ -56636,7 +56636,7 @@
     },
     "C02_SSR_001S3": {
       "id": "C02_SSR_001S3",
-      "name": "T_Skill_NAME_C01_SSR_014S3",
+      "name": "全体攻击",
       "description": "",
       "raw": {
         "ID": "C02_SSR_001S3",
@@ -56658,7 +56658,7 @@
         "TargetType": "All",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "0.8",
+        "AttRate": "1.2",
         "Pow": "1",
         "CoolDown": "1",
         "IsInitCoolDown": "",
@@ -56668,7 +56668,7 @@
         "SoulSkillDescription": "",
         "SoulSkillFunc": "",
         "DynamicField1": "Fun#{Fun:\"AddStatus\",Target:\"All\",FID:\"DecreaseHitChance\",StatusRound:1}",
-        "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+        "DynamicField2": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
         "DynamicField3": "",
         "DynamicField4": "",
         "DynamicField5": "",
@@ -56697,11 +56697,11 @@
           "key": "Fun",
           "value": {
             "ConditionAttack": {
-              "Rate": 0.0022,
+              "Rate": 0.0031,
               "Property": "LastHPRate"
             }
           },
-          "raw": "Fun#{ConditionAttack:{Rate:0.0022,Property:\"LastHPRate\"}}",
+          "raw": "Fun#{ConditionAttack:{Rate:0.0031,Property:\"LastHPRate\"}}",
           "field": "DynamicField2"
         }
       ]
@@ -56867,7 +56867,7 @@
         "TargetType": "",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "0.92",
+        "AttRate": "1.06",
         "Pow": "1",
         "CoolDown": "1",
         "IsInitCoolDown": "",
@@ -56937,7 +56937,7 @@
         "TargetType": "",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "1.44",
+        "AttRate": "1.8",
         "Pow": "1",
         "CoolDown": "4",
         "IsInitCoolDown": "",
@@ -56947,7 +56947,7 @@
         "SoulSkillDescription": "",
         "SoulSkillFunc": "",
         "DynamicField1": "Fun#{PenetrateRate:{Rate:0.3,Property:\"ValueOne\"}}",
-        "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.08,Property:\"MaxHP\"}}",
+        "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.11,Property:\"MaxHP\"}}",
         "DynamicField3": "Fun#{ConditionAttack:{Who:\"Source\",Rate:0.0022,Property:\"LastHPRate\"}}",
         "DynamicField4": "",
         "DynamicField5": "",
@@ -56981,11 +56981,11 @@
             "FID": "Shield",
             "StatusRound": 2,
             "ValueConvert": {
-              "Rate": 0.08,
+              "Rate": 0.11,
               "Property": "MaxHP"
             }
           },
-          "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.08,Property:\"MaxHP\"}}",
+          "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"All\",FID:\"Shield\",StatusRound:2,ValueConvert:{Rate:0.11,Property:\"MaxHP\"}}",
           "field": "DynamicField2"
         },
         {
@@ -57117,7 +57117,7 @@
         "TargetType": "",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "0.35",
+        "AttRate": "0.63",
         "Pow": "1",
         "CoolDown": "1",
         "IsInitCoolDown": "",
@@ -57127,7 +57127,7 @@
         "SoulSkillDescription": "",
         "SoulSkillFunc": "",
         "DynamicField1": "Fun#{Fun:\"RemoveBuf\",Rate:0.75,Value:1}",
-        "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.11,Property:\"MaxHP\"},StatusRound:1}",
+        "DynamicField2": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.18,Property:\"MaxHP\"},StatusRound:1}",
         "DynamicField3": "",
         "DynamicField4": "",
         "DynamicField5": "",
@@ -57159,12 +57159,12 @@
             "Target": "LessHPRate",
             "FID": "Shield",
             "ValueConvert": {
-              "Rate": 0.11,
+              "Rate": 0.18,
               "Property": "MaxHP"
             },
             "StatusRound": 1
           },
-          "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.11,Property:\"MaxHP\"},StatusRound:1}",
+          "raw": "Fun#{Fun:\"AddStatus\",TargetCamp:\"My\",Target:\"LessHPRate\",FID:\"Shield\",ValueConvert:{Rate:0.18,Property:\"MaxHP\"},StatusRound:1}",
           "field": "DynamicField2"
         }
       ]
@@ -57193,9 +57193,9 @@
         "TargetType": "All",
         "TargetCamp": "",
         "NoSelf": "",
-        "AttRate": "0.86",
+        "AttRate": "1.28",
         "Pow": "1",
-        "CoolDown": "5",
+        "CoolDown": "4",
         "IsInitCoolDown": "",
         "Soul": "",
         "SkillSoulCost": "",
@@ -57975,7 +57975,7 @@
       "raw": {
         "ID": "C03_R_005S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C02_SR_007S1",
+        "Description": "T_Skill_Description_C04_SR_002S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Ice_",
         "EndEffect": "",
@@ -58426,7 +58426,7 @@
       "raw": {
         "ID": "C03_R_101S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Ground_",
         "EndEffect": "",
@@ -58575,7 +58575,7 @@
       "raw": {
         "ID": "C03_R_102S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Fire_",
         "EndEffect": "",
@@ -58987,7 +58987,7 @@
       "raw": {
         "ID": "C03_R_105S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C01_SSR_012S1",
+        "Description": "T_Skill_Description_C01_SR_003S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Effect/Prefab_Emission/Emission_Earth_",
         "EndEffect": "",
@@ -62683,7 +62683,7 @@
       "raw": {
         "ID": "C04_SR_002S1",
         "NAME": "T_Skill_NAME_C01_SSR_001S1",
-        "Description": "T_Skill_Description_C02_SR_007S1",
+        "Description": "T_Skill_Description_C04_SR_002S1",
         "Icon": "Icon/Skill[Skill_Debuff]",
         "StartEffect": "Hero/C04_SR_002/Skill_Prefab/C04_SR_002_S1_Pre_",
         "EndEffect": "",
@@ -63529,7 +63529,7 @@
     },
     "C04_SSR_002S3": {
       "id": "C04_SSR_002S3",
-      "name": "T_Skill_NAME_C01_SSR_014S3",
+      "name": "全体攻击",
       "description": "",
       "raw": {
         "ID": "C04_SSR_002S3",
@@ -66241,5 +66241,5 @@
   "unresolvedSkillIDs": [
     "C04_SR_003S4"
   ],
-  "catalog": "catalog_015795"
+  "catalog": "catalog_016108"
 }
